@@ -1,0 +1,55 @@
+{
+ "source": "recording:voiceover.wav",
+ "precision": "silence",
+ "offset": 0,
+ "duration": 10.799,
+ "sentences": [
+  {
+   "text": "Oh welcome hai ji, apna hi garage hai.",
+   "start": 0.287,
+   "end": 10.799
+  }
+ ],
+ "words": [
+  {
+   "word": "Oh",
+   "start": 0.287,
+   "end": 1.089
+  },
+  {
+   "word": "welcome",
+   "start": 1.089,
+   "end": 3.497
+  },
+  {
+   "word": "hai",
+   "start": 3.497,
+   "end": 4.299
+  },
+  {
+   "word": "ji",
+   "start": 4.299,
+   "end": 5.102
+  },
+  {
+   "word": "apna",
+   "start": 5.182,
+   "end": 6.787
+  },
+  {
+   "word": "hi",
+   "start": 6.787,
+   "end": 7.589
+  },
+  {
+   "word": "garage",
+   "start": 7.589,
+   "end": 9.997
+  },
+  {
+   "word": "hai",
+   "start": 9.997,
+   "end": 10.799
+  }
+ ]
+}
