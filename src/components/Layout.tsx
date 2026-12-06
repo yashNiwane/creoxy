@@ -15,6 +15,7 @@ interface LayoutProps {
 export function Layout({ children }: LayoutProps) {
   const { lang, setLang, t } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [overHero, setOverHero] = useState(true)
 
   const navItems = [
     { label: t.nav.home, to: '/' },
@@ -25,11 +26,30 @@ export function Layout({ children }: LayoutProps) {
     { label: t.nav.contact, to: '/contact' },
   ]
   const { pathname } = useLocation()
+  const isHome = pathname === '/'
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const headerRef = useRef<HTMLElement>(null)
   const mainRef = useRef<HTMLElement>(null)
   const footerRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!isHome) {
+      setOverHero(false)
+      return
+    }
+    const checkScroll = () => {
+      const heroThreshold = Math.max(320, window.innerHeight - 100)
+      setOverHero(window.scrollY < heroThreshold)
+    }
+    checkScroll()
+    window.addEventListener('scroll', checkScroll, { passive: true })
+    window.addEventListener('resize', checkScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', checkScroll)
+      window.removeEventListener('resize', checkScroll)
+    }
+  }, [isHome])
 
   // Close drawer on route navigation
   useEffect(() => {
@@ -89,29 +109,50 @@ export function Layout({ children }: LayoutProps) {
 
       <header
         ref={headerRef}
-        className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 backdrop-blur-md"
+        className={`${
+          isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0'
+        } z-40 transition-colors duration-200 ${
+          overHero
+            ? 'border-b border-transparent bg-transparent'
+            : 'border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 backdrop-blur-md'
+        }`}
       >
         <div className="mx-auto flex h-[var(--header-height)] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="rounded-lg py-1 pr-2"
+            className={`rounded-xl px-2.5 py-1 transition-colors ${
+              overHero ? 'bg-[#121212]/90 text-white shadow-md ring-1 ring-white/15 backdrop-blur-sm' : ''
+            }`}
             aria-label="Creoxy Home"
           >
-            <BrandLogo tone="light" size="md" />
+            <BrandLogo tone={overHero ? 'dark' : 'light'} size="md" />
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          <nav
+            aria-label="Primary navigation"
+            className={`hidden items-center gap-1 lg:flex ${
+              overHero
+                ? 'rounded-full bg-[#121212]/90 p-1 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] ring-1 ring-white/15 backdrop-blur-sm'
+                : ''
+            }`}
+          >
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${
-                    isActive
-                      ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)]'
-                      : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]/70 hover:text-[var(--text-primary)]'
-                  }`
+                  overHero
+                    ? `rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                        isActive
+                          ? 'bg-white text-[#111111]'
+                          : 'text-[#e8e8e8] hover:bg-white/10 hover:text-white'
+                      }`
+                    : `rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${
+                        isActive
+                          ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+                          : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]/70 hover:text-[var(--text-primary)]'
+                      }`
                 }
               >
                 {item.label}
@@ -123,7 +164,11 @@ export function Layout({ children }: LayoutProps) {
             <div
               role="group"
               aria-label="Language"
-              className="inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5"
+              className={`inline-flex items-center rounded-full p-0.5 ${
+                overHero
+                  ? 'bg-[#121212]/90 shadow-md backdrop-blur-sm'
+                  : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)]'
+              }`}
             >
               {LANGUAGE_OPTIONS.map((opt) => (
                 <button
@@ -131,10 +176,14 @@ export function Layout({ children }: LayoutProps) {
                   type="button"
                   aria-pressed={lang === opt.code}
                   onClick={() => setLang(opt.code)}
-                  className={`min-h-8 rounded-lg px-2.5 font-mono text-xs font-semibold transition-colors ${
+                  className={`min-h-8 rounded-full px-2.5 font-mono text-xs font-semibold transition-colors ${
                     lang === opt.code
-                      ? 'bg-[var(--stone-900)] text-white'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      ? overHero
+                        ? 'bg-white text-[#111111]'
+                        : 'bg-[var(--stone-900)] text-white'
+                      : overHero
+                        ? 'text-[#e8e8e8] hover:text-white'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {opt.nativeLabel}
@@ -144,14 +193,19 @@ export function Layout({ children }: LayoutProps) {
 
             <WhatsAppButton
               size="sm"
-              variant="outline"
+              variant={overHero ? 'dark' : 'outline'}
+              className="rounded-full"
               message={BRAND.defaultWhatsappMessage}
             >
               {t.nav.whatsapp}
             </WhatsAppButton>
             <Link
               to="/launch-package"
-              className="btn-press inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--accent-solid)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-solid-hover)]"
+              className={`btn-press inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white ${
+                overHero
+                  ? 'bg-[#14110F] hover:bg-[#2a0c03]'
+                  : 'bg-[var(--accent-solid)] hover:bg-[var(--accent-solid-hover)]'
+              }`}
             >
               <span className="tabular-nums">{t.nav.launchCta}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -161,7 +215,11 @@ export function Layout({ children }: LayoutProps) {
           <button
             ref={menuButtonRef}
             type="button"
-            className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] lg:hidden"
+            className={`btn-press inline-flex h-11 w-11 items-center justify-center rounded-xl lg:hidden ${
+              overHero
+                ? 'bg-[#121212]/90 text-white shadow-md'
+                : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
+            }`}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -361,13 +419,15 @@ export function Layout({ children }: LayoutProps) {
         </div>
       </footer>
 
-      {/* Persistent floating WhatsApp shortcut positioned cleanly inside safe areas */}
+      {/* Persistent floating WhatsApp shortcut (hidden on mobile over Home hero where hero already displays WhatsApp) */}
       <a
         href={buildWhatsAppUrl(BRAND.defaultWhatsappMessage)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Creoxy on WhatsApp"
-        className="btn-press fixed right-4 bottom-4 z-30 inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--wa-solid)] px-4 py-3 text-sm font-semibold text-white shadow-lg ring-1 ring-black/10 hover:bg-[var(--wa-solid-hover)] sm:right-6 sm:bottom-6"
+        className={`btn-press fixed right-4 bottom-4 z-30 min-h-12 items-center gap-2 rounded-full bg-[var(--wa-solid)] px-4 py-3 text-sm font-semibold text-white shadow-lg ring-1 ring-black/10 hover:bg-[var(--wa-solid-hover)] sm:right-6 sm:bottom-6 ${
+          overHero ? 'hidden sm:inline-flex' : 'inline-flex'
+        }`}
       >
         <TechIcon name="whatsapp" className="h-5 w-5 shrink-0" />
         <span className="hidden sm:inline">{t.nav.whatsappUs}</span>

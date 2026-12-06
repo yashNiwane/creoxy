@@ -11,12 +11,11 @@ import {
 import { PageMeta } from '../components/PageMeta'
 import { SectionHeading } from '../components/SectionHeading'
 import { WhatsAppButton } from '../components/WhatsAppButton'
-import { HeroStudioPanel } from '../components/HeroStudioPanel'
+import { PendulumHero } from '../components/PendulumHero'
 import { LaunchSpecCard } from '../components/LaunchSpecCard'
 import { BlueprintShowcase } from '../components/BlueprintShowcase'
 import { TechIcon, TECH_STACK_ITEMS } from '../components/TechIcon'
 import { BRAND, SERVICES, WORK_PROCESS } from '../data/creoxy'
-import { useLanguage } from '../i18n/LanguageContext'
 
 const SERVICE_ICONS = {
   'website-development': Globe,
@@ -27,8 +26,6 @@ const SERVICE_ICONS = {
 } as const
 
 export function HomePage() {
-  const { t } = useLanguage()
-
   return (
     <>
       <PageMeta
@@ -36,66 +33,8 @@ export function HomePage() {
         description="Creoxy builds fast business websites, web applications, mobile apps, and AI workflows. Start with the ₹1,999 Business Website Launch Package or request a custom build."
       />
 
-      {/* Hero Section */}
-      <section className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-24">
-          <div className="flex min-w-0 flex-col items-start gap-6 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1.5">
-              <span className="h-2 w-2 rounded-full bg-[var(--accent-solid)]" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold tracking-[0.04em] text-[var(--accent-text)]">
-                {t.home.badge}
-              </span>
-            </div>
-
-            <h1 className="font-display text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl lg:text-[3.5rem]">
-              {t.home.heroTitle}
-            </h1>
-
-            <p className="max-w-xl text-base leading-[1.6] text-[var(--text-secondary)] sm:text-lg">
-              {t.home.heroDesc}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
-                to="/launch-package"
-                className="btn-press inline-flex min-h-12 items-center gap-2 rounded-xl bg-[var(--stone-900)] px-6 py-3 text-base font-semibold text-white hover:bg-[var(--stone-800)]"
-              >
-                <span className="tabular-nums">{t.home.heroPrimaryCta}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-
-              <WhatsAppButton
-                size="lg"
-                variant="solid"
-                message={BRAND.defaultWhatsappMessage}
-              >
-                {t.home.heroWhatsappCta}
-              </WhatsAppButton>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border-subtle)] pt-5 text-sm text-[var(--text-secondary)]">
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-1 font-semibold text-[var(--accent-text)] hover:underline"
-              >
-                <span>{t.home.exploreServices}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] hover:underline"
-              >
-                <span>{t.home.sendBrief}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="min-w-0 lg:col-span-6">
-            <HeroStudioPanel />
-          </div>
-        </div>
-      </section>
+      {/* Interactive Pendulum Hero */}
+      <PendulumHero />
 
       {/* Core Services Section */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8">
