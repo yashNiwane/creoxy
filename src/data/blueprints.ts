@@ -1,16 +1,34 @@
-export type BlueprintCategory = 'All' | 'Websites' | 'Web Apps' | 'Mobile' | 'AI Automation'
+import agentVDashboard from '../assets/projects/agent-v-dashboard.webp'
+import agentVFlow from '../assets/projects/agent-v-flow.webp'
+import agentVTools from '../assets/projects/agent-v-tools.webp'
+import oneMoreDealAppStore from '../assets/projects/onemoredeal-appstore.webp'
+import oneMoreDealPlayStore from '../assets/projects/onemoredeal-playstore.webp'
+import type { TechIconName } from '../components/TechIcon'
+
+export type BlueprintCategory = 'All' | 'AI Automation' | 'Mobile'
+
+export interface ProjectScreenshot {
+  id: string
+  label: string
+  src: string
+  alt: string
+  caption: string
+}
 
 export interface BlueprintProject {
   id: string
   category: Exclude<BlueprintCategory, 'All'>
   badge: string
+  isShipped: boolean
   title: string
   tagline: string
   description: string
-  stack: string[]
+  stack: { label: string; icon?: TechIconName }[]
   highlights: string[]
   whatsappPrompt: string
-  preview: {
+  projectUrl?: string
+  screenshots?: ProjectScreenshot[]
+  preview?: {
     brandLabel: string
     urlSlug: string
     headline: string
@@ -28,135 +46,100 @@ export interface BlueprintProject {
 
 export const BLUEPRINT_CATEGORIES: BlueprintCategory[] = [
   'All',
-  'Websites',
-  'Web Apps',
-  'Mobile',
   'AI Automation',
+  'Mobile',
 ]
 
 export const BLUEPRINTS: BlueprintProject[] = [
   {
-    id: 'launch-storefront',
-    category: 'Websites',
-    badge: 'Launch Package Blueprint',
-    title: 'Local Service & Product Storefront',
-    tagline: 'Architecture matching the ₹1,999 Business Website Launch Package.',
-    description:
-      'A clean four-page business site built to turn local search and WhatsApp clicks into direct enquiries. Includes structured service cards, embedded location map block, and mobile-first contact routing.',
-    stack: ['Responsive Web', 'WhatsApp Routing', 'Google Maps', 'SSL & Basic SEO'],
-    highlights: [
-      'Home, About, Services, and Contact page flow',
-      'Scannable product and service listings with quick enquiry triggers',
-      'Fast page load with accessible contrast and clear phone tap targets',
-    ],
-    whatsappPrompt:
-      'Hello Creoxy, I saw the Local Service Storefront blueprint and want the ₹1,999 Launch Package.',
-    preview: {
-      brandLabel: 'Vertex Electrical & Supply',
-      urlSlug: 'vertexsupply.in/services',
-      headline: 'Industrial & home electrical supply, delivered on schedule.',
-      subline: 'Browse verified inventory lines or message the counter directly on WhatsApp.',
-      primaryAction: 'Enquire on WhatsApp',
-      secondaryAction: 'View Store Map',
-      items: [
-        { title: 'Switchgear & Panels', meta: 'Commercial & residential units', tag: 'In catalog' },
-        { title: 'LED Site Lighting', meta: 'Bulk contractor pricing', tag: 'Fast dispatch' },
-        { title: 'Copper Cabling Rolls', meta: 'ISI certified grades', tag: 'Quote ready' },
-      ],
-      statusLine: 'HTTPS active · Mobile & Desktop verified · Direct WhatsApp link',
-    },
-  },
-  {
-    id: 'operations-portal',
-    category: 'Web Apps',
-    badge: 'Web App Prototype',
-    title: 'Clinic & Appointment Operations Portal',
-    tagline: 'Custom browser dashboard for bookings, patient intake, and staff queues.',
-    description:
-      'Built for service businesses that outgrow manual spreadsheets. Staff track incoming bookings, filter appointment slots, and trigger instant WhatsApp reminders from one workspace.',
-    stack: ['React + TypeScript', 'REST APIs', 'Role Access', 'Status Tracking'],
-    highlights: [
-      'Keyboard-accessible schedule board and intake filters',
-      'Tabular numeric time slots and instant status changes',
-      'Structured booking records ready for billing or exports',
-    ],
-    whatsappPrompt:
-      'Hello Creoxy, I would like to build a custom Web Application similar to the Operations Portal blueprint.',
-    preview: {
-      brandLabel: 'CareLine Desk',
-      urlSlug: 'app.careline.local/queue',
-      headline: 'Today’s schedule and patient intake queue.',
-      subline: 'Filter slots by specialist, confirm arrivals, and send automated visit reminders.',
-      primaryAction: 'New Booking',
-      secondaryAction: 'Export Day Sheet',
-      items: [
-        { title: '10:30 AM · Dental Consultation', meta: 'Dr. Nair · Room 02', tag: 'Confirmed' },
-        { title: '11:15 AM · Follow-up Review', meta: 'Dr. Kulkarni · Room 01', tag: 'Checked in' },
-        { title: '12:00 PM · New Intake', meta: 'Online form · Verified', tag: 'Pending' },
-      ],
-      statusLine: 'Role-gated portal · Real-time queue state · Audit trail',
-    },
-  },
-  {
-    id: 'field-companion',
-    category: 'Mobile',
-    badge: 'Mobile App Prototype',
-    title: 'Field Technician & Service Companion',
-    tagline: 'Pocket-first mobile workflow for service visits, checklists, and handoffs.',
-    description:
-      'Designed for technicians and delivery staff working on variable mobile networks. Large tap targets, clear job checklists, and one-tap customer call or WhatsApp updates.',
-    stack: ['Cross-Platform Mobile', 'Offline Cache', 'Push Alerts', 'Photo Proof'],
-    highlights: [
-      'Thumb-friendly 44px+ action controls for outdoor and one-handed use',
-      'Structured step completion with photo attachment support',
-      'Automatic sync when mobile signal returns',
-    ],
-    whatsappPrompt:
-      'Hello Creoxy, I want to explore a Mobile Application like the Field Companion blueprint.',
-    preview: {
-      brandLabel: 'RouteOps Mobile',
-      urlSlug: 'mobile://routeops/active-jobs',
-      headline: '3 assigned service stops remaining today.',
-      subline: 'Tap a job card to open site navigation, checklist steps, and customer handoff.',
-      primaryAction: 'Start Route',
-      secondaryAction: 'Call Dispatch',
-      items: [
-        { title: 'Stop #14 · AC Unit Servicing', meta: 'Baner Road · Window 11:00 to 12:00', tag: 'Active' },
-        { title: 'Stop #15 · Filter Replacement', meta: 'Kothrud · Parts packed', tag: 'Queued' },
-        { title: 'Stop #16 · Annual Inspection', meta: 'Shivajinagar · Signed brief', tag: 'Queued' },
-      ],
-      statusLine: 'iOS & Android ready · Offline queue · 1-tap customer update',
-    },
-  },
-  {
-    id: 'ai-intake-triage',
+    id: 'agent-v',
     category: 'AI Automation',
-    badge: 'AI Workflow Prototype',
-    title: 'AI Lead Triage & Document Assistant',
-    tagline: 'Automated customer replies grounded strictly in your service rules and pricing.',
+    badge: 'Shipped Platform',
+    isShipped: true,
+    title: 'Agent V: Voice Intelligence Platform',
+    tagline: 'Autonomous AI tele-calling and conversational workflow studio (~480ms latency).',
     description:
-      'Instead of leaving evening or weekend enquiries waiting, a structured assistant answers verified FAQ items, collects budget and timeline details, and passes a clean summary to your WhatsApp.',
-    stack: ['Grounded AI', 'Structured Intake', 'WhatsApp Handoff', 'Guardrails'],
+      'Engineered to deploy real-time voice agents over low-latency WebRTC and custom SIP trunking with a 95% call connect rate. Orchestrates Whisper speech recognition, Sarvam neural voices for regional dialects, visual flow graphs, and HTTP CRM booking actions.',
+    stack: [
+      { label: 'Python', icon: 'python' },
+      { label: 'React', icon: 'react' },
+      { label: 'Whisper AI' },
+      { label: 'Sarvam AI' },
+      { label: 'SIP & WebRTC' },
+      { label: 'RAG / LLMs' },
+    ],
     highlights: [
-      'Answers strictly from approved service docs and pricing sheets',
-      'Collects name, project type, and phone number in plain language',
-      'Escalates complex custom requests straight to a human builder',
+      'Sub-500ms (~480ms) live telephony response latency',
+      'Visual state-machine studio with in-browser voice and chat testing',
+      'Extensible tool registry for real-time CRM booking and CSV lead export',
     ],
     whatsappPrompt:
-      'Hello Creoxy, I want to set up an AI Automation intake workflow for my business.',
-    preview: {
-      brandLabel: 'Creoxy Intake Assistant',
-      urlSlug: 'workflow://ai-intake/whatsapp-sync',
-      headline: 'Qualify incoming questions before they reach your team.',
-      subline: 'Verified policy answers plus structured lead cards pushed straight to WhatsApp.',
-      primaryAction: 'Test Intake Flow',
-      secondaryAction: 'View Summary Schema',
-      items: [
-        { title: 'Question: Launch offer domain renewal?', meta: 'Matched from Pricing Doc §3', tag: 'Verified reply' },
-        { title: 'Captured Lead: Custom Booking App', meta: 'Phone verified · Target: 4 weeks', tag: 'Routed' },
-        { title: 'Escalation: Custom ERP Sync', meta: 'Flagged for engineering call', tag: 'Human handoff' },
-      ],
-      statusLine: 'Zero hallucinated pricing · Structured JSON brief · Instant handoff',
-    },
+      'Hello Creoxy, I saw Agent V and want to discuss an AI voice or chat automation system.',
+    projectUrl: 'https://niwane.vercel.app/project/agent-v',
+    screenshots: [
+      {
+        id: 'dashboard',
+        label: 'Overview & Telemetry',
+        src: agentVDashboard,
+        alt: 'Agent V dashboard showing active voice agent workflow, Gemini 3.1 Live voice model, and ~480ms average latency',
+        caption: 'Agent V Dashboard & Telephony Telemetry (~480ms average latency)',
+      },
+      {
+        id: 'flow',
+        label: 'Flow Studio',
+        src: agentVFlow,
+        alt: 'Agent V visual flow builder showing global prompt node, sales booking node, end call node, and browser audio tester',
+        caption: 'Visual Flow Studio: State Machine Graph & In-Browser Voice Testing',
+      },
+      {
+        id: 'tools',
+        label: 'Tool Registry',
+        src: agentVTools,
+        alt: 'Agent V Tools page listing Book Real Estate Meeting HTTP API, Calculator, End Call, and Save Lead to CSV actions',
+        caption: 'Extensible Tool Registry for Real-Time CRM Booking & HTTP Actions',
+      },
+    ],
+  },
+  {
+    id: 'onemoredeal',
+    category: 'Mobile',
+    badge: 'Live on Play & App Store',
+    isShipped: true,
+    title: 'One More Deal: Real Estate App',
+    tagline: 'Production property marketplace live on Google Play and Apple App Store.',
+    description:
+      'Mobile marketplace built for real estate builders, brokers, and buyers across residential and commercial listings. Engineered in Flutter and Dart with reactive state management, AWS backend, PostgreSQL geo-spatial discovery, and Redis query caching.',
+    stack: [
+      { label: 'Flutter', icon: 'flutter' },
+      { label: 'PostgreSQL', icon: 'postgresql' },
+      { label: 'Redis', icon: 'redis' },
+      { label: 'Google Play', icon: 'googleplay' },
+      { label: 'App Store', icon: 'apple' },
+      { label: 'AWS Bedrock' },
+    ],
+    highlights: [
+      'Published on both Apple App Store (iOS) and Google Play Store (100+ downloads)',
+      'Verified broker and builder discovery feeds with locality search',
+      'Direct call and WhatsApp connect triggers on every property listing',
+    ],
+    whatsappPrompt:
+      'Hello Creoxy, I saw One More Deal and want to discuss building a mobile app.',
+    projectUrl: 'https://niwane.vercel.app/project/onemoredeal',
+    screenshots: [
+      {
+        id: 'appstore',
+        label: 'Apple App Store',
+        src: oneMoreDealAppStore,
+        alt: 'One More Deal listing on Apple App Store displaying four mobile screens of verified Pune property listings and broker tools',
+        caption: 'Apple App Store release: Verified broker network and property discovery feeds',
+      },
+      {
+        id: 'playstore',
+        label: 'Google Play Store',
+        src: oneMoreDealPlayStore,
+        alt: 'One More Deal listing on Google Play Store showing 100+ downloads and Android screenshots',
+        caption: 'Google Play Store release: 100+ active downloads and ongoing updates',
+      },
+    ],
   },
 ]

@@ -4,6 +4,12 @@ import { PageMeta } from '../components/PageMeta'
 import { SectionHeading } from '../components/SectionHeading'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { SERVICES } from '../data/creoxy'
+import { useLanguage } from '../i18n/LanguageContext'
+import buildingWebsitesSvg from '../assets/vectors/building-websites.svg'
+import devProductivitySvg from '../assets/vectors/dev-productivity.svg'
+import mobileDevSvg from '../assets/vectors/mobile-development.svg'
+import chatBotSvg from '../assets/vectors/chat-bot.svg'
+import designComponentsSvg from '../assets/vectors/design-components.svg'
 
 const SERVICE_ICONS = {
   'website-development': Globe,
@@ -12,6 +18,14 @@ const SERVICE_ICONS = {
   'ai-automation': Bot,
   'custom-digital-solutions': Wrench,
 } as const
+
+const SERVICE_VECTORS: Record<string, string> = {
+  'website-development': buildingWebsitesSvg,
+  'web-applications': devProductivitySvg,
+  'mobile-applications': mobileDevSvg,
+  'ai-automation': chatBotSvg,
+  'custom-digital-solutions': designComponentsSvg,
+}
 
 const CONTACT_PLAN_MAP: Record<string, string> = {
   'website-development': 'website',
@@ -22,6 +36,8 @@ const CONTACT_PLAN_MAP: Record<string, string> = {
 }
 
 export function ServicesPage() {
+  const { t } = useLanguage()
+
   return (
     <>
       <PageMeta
@@ -33,9 +49,9 @@ export function ServicesPage() {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <SectionHeading
             as="h1"
-            eyebrow="Services"
-            title="Engineering services scoped around your goals."
-            description="Every engagement starts with a clear deliverables list, realistic timeline, and direct WhatsApp access to your builder. Pick a track below to inspect what we deliver."
+            eyebrow={t.servicesPage.eyebrow}
+            title={t.servicesPage.title}
+            description={t.servicesPage.desc}
           />
 
           <div className="mt-8 flex flex-wrap gap-2">
@@ -59,6 +75,7 @@ export function ServicesPage() {
         <div className="flex flex-col gap-8">
           {SERVICES.map((service) => {
             const Icon = SERVICE_ICONS[service.id as keyof typeof SERVICE_ICONS] ?? Globe
+            const vectorIllustration = SERVICE_VECTORS[service.id]
             const planParam = CONTACT_PLAN_MAP[service.id] ?? 'custom'
 
             return (
@@ -94,6 +111,18 @@ export function ServicesPage() {
                       {service.bestFor}
                     </p>
                   </div>
+
+                  {vectorIllustration ? (
+                    <div className="flex items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5">
+                      <img
+                        src={vectorIllustration}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="h-40 w-full max-w-[260px] object-contain"
+                      />
+                    </div>
+                  ) : null}
                 </div>
 
                 <div className="flex min-w-0 flex-col justify-between gap-6 border-t border-[var(--border-subtle)] pt-6 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">

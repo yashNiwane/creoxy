@@ -5,8 +5,11 @@ import { SectionHeading } from '../components/SectionHeading'
 import { BlueprintShowcase } from '../components/BlueprintShowcase'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { BRAND } from '../data/creoxy'
+import { useLanguage } from '../i18n/LanguageContext'
 
 export function PortfolioPage() {
+  const { t } = useLanguage()
+
   return (
     <>
       <PageMeta
@@ -18,18 +21,14 @@ export function PortfolioPage() {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <SectionHeading
             as="h1"
-            eyebrow="Portfolio & Blueprints"
-            title="Interactive architectures we build."
-            description="Filter by track and switch any preview card between Desktop and Mobile to inspect how Creoxy structures content, controls, and lead flows."
+            eyebrow={t.portfolioPage.eyebrow}
+            title={t.portfolioPage.title}
+            description={t.portfolioPage.desc}
           />
 
           <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-sm text-[var(--text-secondary)]">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
-            <p>
-              Each card below is an interactive prototype blueprint built inside this site to
-              demonstrate real layout quality and flows across websites, web apps, mobile tools,
-              and AI automation.
-            </p>
+            <p>{t.portfolioPage.infoNote}</p>
           </div>
         </div>
       </section>

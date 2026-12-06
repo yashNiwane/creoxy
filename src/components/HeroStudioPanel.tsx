@@ -93,8 +93,6 @@ export function HeroStudioPanel() {
 
   return (
     <div className="surface-dark relative overflow-hidden rounded-3xl border border-[var(--border-dark)] bg-[var(--bg-dark)] p-5 text-[var(--text-on-dark)] shadow-[var(--shadow-elevated)] sm:p-7">
-      <div className="bg-architect-grid-dark pointer-events-none absolute inset-0" aria-hidden="true" />
-
       <div className="relative flex flex-col gap-5">
         {/* Top brand strip with actual Layered Orange Ribbon C Logo */}
         <div className="flex items-center justify-between gap-4 border-b border-[var(--border-dark)] pb-4">

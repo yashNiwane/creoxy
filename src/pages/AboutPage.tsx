@@ -6,6 +6,7 @@ import { PageMeta } from '../components/PageMeta'
 import { SectionHeading } from '../components/SectionHeading'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { BRAND, WORK_PROCESS } from '../data/creoxy'
+import { useLanguage } from '../i18n/LanguageContext'
 
 const PRINCIPLES = [
   {
@@ -31,6 +32,8 @@ const PRINCIPLES = [
 ]
 
 export function AboutPage() {
+  const { t } = useLanguage()
+
   return (
     <>
       <PageMeta
@@ -43,16 +46,13 @@ export function AboutPage() {
           <div className="min-w-0 lg:col-span-7">
             <SectionHeading
               as="h1"
-              eyebrow="About Creoxy"
-              title="Practical digital engineering for businesses ready to ship."
-              description="Creoxy is a web development and digital solutions agency focused on clear communication, fast interfaces, and software that serves real daily operations."
+              eyebrow={t.aboutPage.eyebrow}
+              title={t.aboutPage.title}
+              description={t.aboutPage.desc}
             />
 
             <p className="mt-5 max-w-2xl text-base leading-[1.65] text-[var(--text-secondary)]">
-              Small businesses often face a gap: cheap templates look generic and break on mobile,
-              while large agencies charge enterprise rates for simple launches. Creoxy bridges that
-              gap with an accessible ₹1,999 starter launch package alongside dedicated engineering
-              for custom web apps, mobile apps, and AI automation.
+              {t.aboutPage.body}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -75,10 +75,6 @@ export function AboutPage() {
 
           <div className="lg:col-span-5">
             <div className="surface-dark relative flex flex-col items-center justify-center gap-6 overflow-hidden rounded-3xl border border-[var(--border-dark)] bg-[var(--bg-dark)] p-10 text-center text-[var(--text-on-dark)]">
-              <div
-                className="bg-architect-grid-dark pointer-events-none absolute inset-0"
-                aria-hidden="true"
-              />
               <picture className="relative">
                 <source srcSet={markWebp} type="image/webp" />
                 <img

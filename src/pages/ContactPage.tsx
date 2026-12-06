@@ -4,6 +4,8 @@ import { SectionHeading } from '../components/SectionHeading'
 import { EnquiryForm } from '../components/EnquiryForm'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { BRAND, buildWhatsAppUrl } from '../data/creoxy'
+import businessChatSvg from '../assets/vectors/business-chat.svg'
+import { useLanguage } from '../i18n/LanguageContext'
 
 const QUICK_TOPICS = [
   {
@@ -31,6 +33,8 @@ const ONBOARDING_PREP = [
 ]
 
 export function ContactPage() {
+  const { t } = useLanguage()
+
   return (
     <>
       <PageMeta
@@ -42,9 +46,9 @@ export function ContactPage() {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <SectionHeading
             as="h1"
-            eyebrow="Contact"
-            title="Start a conversation with Creoxy."
-            description="Submit the project brief form or reach us directly on WhatsApp and phone at +91 9356965876."
+            eyebrow={t.contactPage.eyebrow}
+            title={t.contactPage.title}
+            description={t.contactPage.desc}
           />
         </div>
       </section>
@@ -121,6 +125,15 @@ export function ContactPage() {
 
             {/* Helpful preparation info */}
             <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-6">
+              <div className="mb-4 flex items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <img
+                  src={businessChatSvg}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="h-32 w-full max-w-[220px] object-contain"
+                />
+              </div>
               <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
                 What helps us scope faster
               </h3>

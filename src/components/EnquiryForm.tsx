@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Check, Copy, Send, RotateCcw } from 'lucide-react'
 import { WhatsAppButton } from './WhatsAppButton'
+import { useLanguage } from '../i18n/LanguageContext'
 
 interface FormValues {
   name: string
@@ -48,6 +49,7 @@ function resolvePlanParam(plan: string | null): string {
 }
 
 export function EnquiryForm() {
+  const { t } = useLanguage()
   const [searchParams] = useSearchParams()
   const [values, setValues] = useState<FormValues>({
     name: '',
@@ -201,11 +203,10 @@ export function EnquiryForm() {
         <form onSubmit={handleSubmit} noValidate className="flex min-w-0 flex-col gap-5">
           <div>
             <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--text-primary)]">
-              Tell us what you want to build
+              {t.form.title}
             </h3>
             <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-              Fill in the short brief below to prepare a structured message for direct WhatsApp
-              reply.
+              {t.form.subtitle}
             </p>
           </div>
 

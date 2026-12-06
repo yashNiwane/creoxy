@@ -1,16 +1,29 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, MessageCircle, Phone, ArrowUpRight, X } from 'lucide-react'
+import { Menu, Phone, ArrowUpRight, X } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
 import { WhatsAppButton } from './WhatsAppButton'
-import { BRAND, NAV_ITEMS, buildWhatsAppUrl } from '../data/creoxy'
+import { TechIcon } from './TechIcon'
+import { BRAND, buildWhatsAppUrl } from '../data/creoxy'
+import { useLanguage } from '../i18n/LanguageContext'
+import { LANGUAGE_OPTIONS } from '../i18n/translations'
 
 interface LayoutProps {
   children: ReactNode
 }
 
 export function Layout({ children }: LayoutProps) {
+  const { lang, setLang, t } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const navItems = [
+    { label: t.nav.home, to: '/' },
+    { label: t.nav.services, to: '/services' },
+    { label: t.nav.launchPackage, to: '/launch-package' },
+    { label: t.nav.portfolio, to: '/portfolio' },
+    { label: t.nav.about, to: '/about' },
+    { label: t.nav.contact, to: '/contact' },
+  ]
   const { pathname } = useLocation()
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -88,7 +101,7 @@ export function Layout({ children }: LayoutProps) {
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -106,19 +119,41 @@ export function Layout({ children }: LayoutProps) {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-2.5 lg:flex">
+            <div
+              role="group"
+              aria-label="Language"
+              className="inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5"
+            >
+              {LANGUAGE_OPTIONS.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  aria-pressed={lang === opt.code}
+                  onClick={() => setLang(opt.code)}
+                  className={`min-h-8 rounded-lg px-2.5 font-mono text-xs font-semibold transition-colors ${
+                    lang === opt.code
+                      ? 'bg-[var(--stone-900)] text-white'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {opt.nativeLabel}
+                </button>
+              ))}
+            </div>
+
             <WhatsAppButton
               size="sm"
               variant="outline"
               message={BRAND.defaultWhatsappMessage}
             >
-              WhatsApp
+              {t.nav.whatsapp}
             </WhatsAppButton>
             <Link
               to="/launch-package"
               className="btn-press inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--accent-solid)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-solid-hover)]"
             >
-              <span className="tabular-nums">Launch at ₹1,999</span>
+              <span className="tabular-nums">{t.nav.launchCta}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -170,7 +205,7 @@ export function Layout({ children }: LayoutProps) {
               </div>
 
               <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
-                {NAV_ITEMS.map((item) => (
+                {navItems.map((item) => (
                   <NavLink
                     key={item.to}
                     to={item.to}
@@ -188,6 +223,24 @@ export function Layout({ children }: LayoutProps) {
                   </NavLink>
                 ))}
               </nav>
+
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2">
+                {LANGUAGE_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    aria-pressed={lang === opt.code}
+                    onClick={() => setLang(opt.code)}
+                    className={`min-h-9 flex-1 rounded-lg px-2 text-xs font-semibold transition-colors ${
+                      lang === opt.code
+                        ? 'bg-[var(--stone-900)] text-white'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-5">
@@ -234,8 +287,7 @@ export function Layout({ children }: LayoutProps) {
                 <BrandLogo tone="dark" size="md" />
               </Link>
               <p className="max-w-md text-sm leading-relaxed text-[var(--text-on-dark-muted)]">
-                Creoxy builds business websites, web applications, mobile apps, and AI workflows.
-                Direct engineering, transparent pricing, and reliable post-launch support.
+                {t.footer.desc}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <WhatsAppButton
@@ -257,10 +309,10 @@ export function Layout({ children }: LayoutProps) {
 
             <div className="lg:col-span-3">
               <h3 className="font-mono text-xs font-semibold tracking-[0.08em] text-[var(--accent-text-on-dark)] uppercase">
-                Navigation
+                {t.footer.navigation}
               </h3>
               <ul className="mt-4 flex flex-col gap-2.5 text-sm">
-                {NAV_ITEMS.map((item) => (
+                {navItems.map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
@@ -275,26 +327,25 @@ export function Layout({ children }: LayoutProps) {
 
             <div className="lg:col-span-4">
               <h3 className="font-mono text-xs font-semibold tracking-[0.08em] text-[var(--accent-text-on-dark)] uppercase">
-                Launch Offer
+                {t.footer.launchOffer}
               </h3>
               <div className="mt-4 rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] p-5">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-display text-base font-semibold text-white">
-                    Business Website Launch Package
+                    {t.footer.launchName}
                   </span>
                   <span className="font-mono-num text-lg font-bold text-[var(--accent-text-on-dark)]">
                     ₹1,999
                   </span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--text-on-dark-muted)]">
-                  Includes responsive site, 1-year domain, hosting, SSL, maintenance, and WhatsApp
-                  setup. Custom features charged separately; renewals apply at current rates.
+                  {t.footer.launchNote}
                 </p>
                 <Link
                   to="/launch-package"
                   className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-text-on-dark)] hover:underline"
                 >
-                  <span>Inspect full package details</span>
+                  <span>{t.footer.inspectPackage}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -302,9 +353,9 @@ export function Layout({ children }: LayoutProps) {
           </div>
 
           <div className="mt-12 flex flex-col gap-3 border-t border-[var(--border-dark)] pt-8 text-xs text-[var(--text-on-dark-muted)] sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} Creoxy. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Creoxy. {t.footer.rights}</p>
             <p className="tabular-nums">
-              Direct WhatsApp &amp; Phone: {BRAND.phoneDisplay}
+              {t.footer.directLine} {BRAND.phoneDisplay}
             </p>
           </div>
         </div>
@@ -318,8 +369,8 @@ export function Layout({ children }: LayoutProps) {
         aria-label="Chat with Creoxy on WhatsApp"
         className="btn-press fixed right-4 bottom-4 z-30 inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--wa-solid)] px-4 py-3 text-sm font-semibold text-white shadow-lg ring-1 ring-black/10 hover:bg-[var(--wa-solid-hover)] sm:right-6 sm:bottom-6"
       >
-        <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" strokeWidth={2} />
-        <span className="hidden sm:inline">WhatsApp Us</span>
+        <TechIcon name="whatsapp" className="h-5 w-5 shrink-0" />
+        <span className="hidden sm:inline">{t.nav.whatsappUs}</span>
       </a>
     </div>
   )

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { MessageCircle } from 'lucide-react'
 import { buildWhatsAppUrl } from '../data/creoxy'
+import { TechIcon } from './TechIcon'
 
 interface WhatsAppButtonProps {
   message?: string
@@ -42,7 +42,7 @@ export function WhatsAppButton({
       aria-label={ariaLabel}
       className={`btn-press inline-flex max-w-full items-center justify-center rounded-xl text-center font-medium ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
     >
-      <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" strokeWidth={2} />
+      <TechIcon name="whatsapp" className="h-4 w-4 shrink-0" />
       <span>{children}</span>
     </a>
   )

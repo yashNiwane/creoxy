@@ -14,7 +14,9 @@ import { WhatsAppButton } from '../components/WhatsAppButton'
 import { HeroStudioPanel } from '../components/HeroStudioPanel'
 import { LaunchSpecCard } from '../components/LaunchSpecCard'
 import { BlueprintShowcase } from '../components/BlueprintShowcase'
+import { TechIcon, TECH_STACK_ITEMS } from '../components/TechIcon'
 import { BRAND, SERVICES, WORK_PROCESS } from '../data/creoxy'
+import { useLanguage } from '../i18n/LanguageContext'
 
 const SERVICE_ICONS = {
   'website-development': Globe,
@@ -25,6 +27,8 @@ const SERVICE_ICONS = {
 } as const
 
 export function HomePage() {
+  const { t } = useLanguage()
+
   return (
     <>
       <PageMeta
@@ -34,25 +38,21 @@ export function HomePage() {
 
       {/* Hero Section */}
       <section className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="bg-architect-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-24">
           <div className="flex min-w-0 flex-col items-start gap-6 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1.5">
               <span className="h-2 w-2 rounded-full bg-[var(--accent-solid)]" aria-hidden="true" />
               <span className="font-mono text-xs font-semibold tracking-[0.04em] text-[var(--accent-text)]">
-                Web, Mobile &amp; AI Engineering Studio
+                {t.home.badge}
               </span>
             </div>
 
             <h1 className="font-display text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl lg:text-[3.5rem]">
-              Websites, web apps, and AI systems built to perform.
+              {t.home.heroTitle}
             </h1>
 
             <p className="max-w-xl text-base leading-[1.6] text-[var(--text-secondary)] sm:text-lg">
-              Creoxy designs and engineers fast digital products for businesses that want clear
-              structure, direct customer leads, and software built to last. Launch your business
-              website for <strong className="font-mono-num text-[var(--text-primary)]">₹1,999</strong>{' '}
-              or scope a custom application.
+              {t.home.heroDesc}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -60,7 +60,7 @@ export function HomePage() {
                 to="/launch-package"
                 className="btn-press inline-flex min-h-12 items-center gap-2 rounded-xl bg-[var(--stone-900)] px-6 py-3 text-base font-semibold text-white hover:bg-[var(--stone-800)]"
               >
-                <span className="tabular-nums">Launch Package: ₹1,999</span>
+                <span className="tabular-nums">{t.home.heroPrimaryCta}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
@@ -69,7 +69,7 @@ export function HomePage() {
                 variant="solid"
                 message={BRAND.defaultWhatsappMessage}
               >
-                Chat on WhatsApp
+                {t.home.heroWhatsappCta}
               </WhatsAppButton>
             </div>
 
@@ -78,14 +78,14 @@ export function HomePage() {
                 to="/services"
                 className="inline-flex items-center gap-1 font-semibold text-[var(--accent-text)] hover:underline"
               >
-                <span>Explore all 5 services</span>
+                <span>{t.home.exploreServices}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] hover:underline"
               >
-                <span>Send a project brief</span>
+                <span>{t.home.sendBrief}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -182,6 +182,26 @@ export function HomePage() {
             </Link>
           </article>
         </div>
+
+        {/* Technology & Integration Vector Strip */}
+        <div className="mt-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
+              Technologies &amp; Integrations
+            </p>
+            <ul className="flex flex-wrap items-center gap-2.5">
+              {TECH_STACK_ITEMS.map((item) => (
+                <li
+                  key={item.label}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"
+                >
+                  <TechIcon name={item.icon} className="h-3.5 w-3.5 text-[var(--accent-text)]" />
+                  <span>{item.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
       {/* Differentiators / How Creoxy Works */}
@@ -230,13 +250,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Portfolio Highlights (Interactive Build Blueprints) */}
+      {/* Portfolio Highlights (Shipped Products & Blueprints) */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
-            eyebrow="Interactive Blueprints"
-            title="Inspect the interfaces we engineer."
-            description="Preview real desktop and mobile layouts from our core service tracks. Every example below is an interactive prototype showing our interface structure."
+            eyebrow="Selected Work"
+            title="Real shipped products in production."
+            description="Explore live platforms and mobile apps built across voice AI, telephony, and cross-platform property marketplaces."
           />
           <Link
             to="/portfolio"
