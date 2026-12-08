@@ -56,10 +56,10 @@ export const BLUEPRINTS: BlueprintProject[] = [
     category: 'AI Automation',
     badge: 'Shipped Platform',
     isShipped: true,
-    title: 'Agent V: Voice Intelligence Platform',
-    tagline: 'Autonomous AI tele-calling and conversational workflow studio (~480ms latency).',
+    title: 'Agent V — Voice AI Studio',
+    tagline: 'Real-time AI calling over WebRTC & SIP.',
     description:
-      'Engineered to deploy real-time voice agents over low-latency WebRTC and custom SIP trunking with a 95% call connect rate. Orchestrates Whisper speech recognition, Sarvam neural voices for regional dialects, visual flow graphs, and HTTP CRM booking actions.',
+      'Visual voice-agent platform with live browser testing and instant CRM actions.',
     stack: [
       { label: 'Python', icon: 'python' },
       { label: 'React', icon: 'react' },
@@ -69,9 +69,9 @@ export const BLUEPRINTS: BlueprintProject[] = [
       { label: 'RAG / LLMs' },
     ],
     highlights: [
-      'Sub-500ms (~480ms) live telephony response latency',
-      'Visual state-machine studio with in-browser voice and chat testing',
-      'Extensible tool registry for real-time CRM booking and CSV lead export',
+      '~480ms response latency',
+      '95% call connect rate',
+      'Live flow & CRM tools',
     ],
     whatsappPrompt:
       'Hello Creoxy, I saw Agent V and want to discuss an AI voice or chat automation system.',
@@ -79,36 +79,36 @@ export const BLUEPRINTS: BlueprintProject[] = [
     screenshots: [
       {
         id: 'dashboard',
-        label: 'Overview & Telemetry',
+        label: 'Telemetry',
         src: agentVDashboard,
         alt: 'Agent V dashboard showing active voice agent workflow, Gemini 3.1 Live voice model, and ~480ms average latency',
-        caption: 'Agent V Dashboard & Telephony Telemetry (~480ms average latency)',
+        caption: 'Telemetry & live agent performance (~480ms latency)',
       },
       {
         id: 'flow',
         label: 'Flow Studio',
         src: agentVFlow,
         alt: 'Agent V visual flow builder showing global prompt node, sales booking node, end call node, and browser audio tester',
-        caption: 'Visual Flow Studio: State Machine Graph & In-Browser Voice Testing',
+        caption: 'Visual state-machine studio & voice tester',
       },
       {
         id: 'tools',
         label: 'Tool Registry',
         src: agentVTools,
         alt: 'Agent V Tools page listing Book Real Estate Meeting HTTP API, Calculator, End Call, and Save Lead to CSV actions',
-        caption: 'Extensible Tool Registry for Real-Time CRM Booking & HTTP Actions',
+        caption: 'CRM booking & HTTP tool integrations',
       },
     ],
   },
   {
     id: 'onemoredeal',
     category: 'Mobile',
-    badge: 'Live on Play & App Store',
+    badge: 'Play & App Store',
     isShipped: true,
-    title: 'One More Deal: Real Estate App',
-    tagline: 'Production property marketplace live on Google Play and Apple App Store.',
+    title: 'One More Deal — Property App',
+    tagline: 'Cross-platform real estate marketplace.',
     description:
-      'Mobile marketplace built for real estate builders, brokers, and buyers across residential and commercial listings. Engineered in Flutter and Dart with reactive state management, AWS backend, PostgreSQL geo-spatial discovery, and Redis query caching.',
+      'Production Flutter app connecting buyers, verified brokers, and builders.',
     stack: [
       { label: 'Flutter', icon: 'flutter' },
       { label: 'PostgreSQL', icon: 'postgresql' },
@@ -118,9 +118,9 @@ export const BLUEPRINTS: BlueprintProject[] = [
       { label: 'AWS Bedrock' },
     ],
     highlights: [
-      'Published on both Apple App Store (iOS) and Google Play Store (100+ downloads)',
-      'Verified broker and builder discovery feeds with locality search',
-      'Direct call and WhatsApp connect triggers on every property listing',
+      'Live on iOS & Android',
+      '100+ Play Store downloads',
+      '1-tap Call & WhatsApp',
     ],
     whatsappPrompt:
       'Hello Creoxy, I saw One More Deal and want to discuss building a mobile app.',

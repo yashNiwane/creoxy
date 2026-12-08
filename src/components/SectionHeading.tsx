@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react'
+
 interface SectionHeadingProps {
   eyebrow: string
-  title: string
+  title: ReactNode
   description?: string
   tone?: 'light' | 'dark'
   align?: 'left' | 'center'
@@ -22,17 +24,22 @@ export function SectionHeading({
   const Tag = as
   const headingSizeClass =
     as === 'h1'
-      ? 'text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-5xl'
-      : 'text-3xl leading-[1.15] font-bold tracking-[-0.02em] sm:text-4xl'
+      ? 'text-4xl leading-[1.06] font-extrabold tracking-[-0.03em] sm:text-5xl lg:text-[3.35rem]'
+      : 'text-3xl leading-[1.12] font-extrabold tracking-[-0.025em] sm:text-4xl'
 
   return (
-    <div className={`flex max-w-2xl flex-col gap-3 ${alignClass}`}>
+    <div className={`flex max-w-2xl flex-col gap-3.5 ${alignClass}`}>
       <p
-        className={`font-mono text-xs font-semibold tracking-[0.08em] uppercase ${
+        className={`inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.1em] uppercase ${
           isDark ? 'text-[var(--accent-text-on-dark)]' : 'text-[var(--accent-text)]'
         }`}
       >
-        {eyebrow}
+        <span
+          className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--cord-accent)]"
+          aria-hidden="true"
+        />
+        <span className="h-px w-5 shrink-0 bg-[var(--cord-accent)]/70" aria-hidden="true" />
+        <span>{eyebrow}</span>
       </p>
       <Tag
         id={id}

@@ -1,10 +1,9 @@
 import { Phone, MessageCircle, Check, ArrowUpRight } from 'lucide-react'
 import { PageMeta } from '../components/PageMeta'
-import { SectionHeading } from '../components/SectionHeading'
+import { PageHero } from '../components/PageHero'
 import { EnquiryForm } from '../components/EnquiryForm'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { BRAND, buildWhatsAppUrl } from '../data/creoxy'
-import businessChatSvg from '../assets/vectors/business-chat.svg'
 import { useLanguage } from '../i18n/LanguageContext'
 
 const QUICK_TOPICS = [
@@ -27,9 +26,9 @@ const QUICK_TOPICS = [
 ]
 
 const ONBOARDING_PREP = [
-  'Your business name and a short summary of what you sell or offer',
-  'Preferred pages, features, or reference links you like',
-  'Whether you are starting with the ₹1,999 Launch Package or a custom build',
+  'Business name & goal',
+  'Pages or features needed',
+  '₹1,999 Launch or custom',
 ]
 
 export function ContactPage() {
@@ -42,16 +41,11 @@ export function ContactPage() {
         description="Contact Creoxy on WhatsApp (+91 9356965876) or submit your project brief to start a website, web app, mobile app, or AI automation build."
       />
 
-      <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <SectionHeading
-            as="h1"
-            eyebrow={t.contactPage.eyebrow}
-            title={t.contactPage.title}
-            description={t.contactPage.desc}
-          />
-        </div>
-      </section>
+      <PageHero
+        eyebrow={t.contactPage.eyebrow}
+        title={t.contactPage.title}
+        description={t.contactPage.desc}
+      />
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid min-w-0 gap-8 lg:grid-cols-12">
@@ -61,16 +55,20 @@ export function ContactPage() {
 
           <aside className="flex min-w-0 flex-col gap-6 lg:col-span-5">
             {/* Direct WhatsApp & Phone Card */}
-            <div className="surface-dark rounded-3xl border border-[var(--border-dark)] bg-[var(--bg-dark)] p-6 text-[var(--text-on-dark)] sm:p-7">
-              <p className="font-mono text-xs font-semibold tracking-[0.08em] text-[var(--accent-text-on-dark)] uppercase">
-                Direct Contact
+            <div className="studio-dark surface-dark relative overflow-hidden rounded-3xl border border-[var(--border-dark)] p-6 text-[var(--text-on-dark)] shadow-[var(--shadow-elevated)] sm:p-7">
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-1 bg-[var(--cord-accent)]"
+              />
+              <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.1em] text-[var(--accent-text-on-dark)] uppercase">
+                <span className="h-2 w-2 rounded-full bg-[var(--cord-accent)]" aria-hidden="true" />
+                <span>{t.contactPage.directEyebrow}</span>
               </p>
-              <h2 className="mt-2 font-display text-2xl font-bold text-white">
-                WhatsApp &amp; Phone Enquiries
+              <h2 className="mt-2 font-display text-2xl font-extrabold text-white">
+                {t.contactPage.directTitle}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[var(--text-on-dark-muted)]">
-                Message anytime with your business name and project type. Direct phone calls and
-                WhatsApp enquiries go to the same number.
+                {t.contactPage.directDesc}
               </p>
 
               <div className="mt-5 flex flex-col gap-3">
@@ -85,21 +83,21 @@ export function ContactPage() {
 
                 <a
                   href={BRAND.phoneHref}
-                  className="btn-press inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] px-5 py-3 text-base font-semibold text-white hover:border-[var(--stone-500)]"
+                  className="btn-press inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] px-5 py-3 text-base font-semibold text-white hover:border-[var(--border-dark-strong)]"
                 >
                   <Phone className="h-4 w-4 text-[var(--accent-text-on-dark)]" aria-hidden="true" />
-                  <span className="tabular-nums">Call {BRAND.phoneDisplay}</span>
+                  <span className="tabular-nums">{t.contactPage.callPrefix} {BRAND.phoneDisplay}</span>
                 </a>
               </div>
             </div>
 
             {/* One-tap WhatsApp Topic Shortcuts */}
-            <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)]">
-              <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                Quick WhatsApp Shortcuts
+            <div className="rounded-3xl border border-[var(--border-ink)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)]">
+              <h3 className="font-display text-lg font-extrabold text-[var(--text-primary)]">
+                {t.contactPage.quickTitle}
               </h3>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                Pick a topic to open WhatsApp with a pre-filled starter message.
+                {t.contactPage.quickDesc}
               </p>
               <div className="mt-4 flex flex-col gap-2.5">
                 {QUICK_TOPICS.map((topic) => (
@@ -108,7 +106,7 @@ export function ContactPage() {
                     href={buildWhatsAppUrl(topic.message)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-press flex min-h-11 items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--wa-solid)] hover:bg-[var(--wa-soft)]"
+                    className="btn-press flex min-h-11 items-center justify-between gap-3 rounded-full border border-[var(--border-ink)] bg-[var(--bg-canvas)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--wa-solid)] hover:bg-[var(--wa-soft)]"
                   >
                     <span className="inline-flex items-center gap-2.5">
                       <MessageCircle
@@ -124,27 +122,18 @@ export function ContactPage() {
             </div>
 
             {/* Helpful preparation info */}
-            <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-6">
-              <div className="mb-4 flex items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-                <img
-                  src={businessChatSvg}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="h-32 w-full max-w-[220px] object-contain"
-                />
-              </div>
-              <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
-                What helps us scope faster
+            <div className="rounded-3xl border border-[var(--border-ink)] bg-[var(--bg-subtle)] p-6">
+              <h3 className="font-display text-base font-extrabold text-[var(--text-primary)]">
+                {t.contactPage.prepTitle}
               </h3>
-              <ul className="mt-3 flex flex-col gap-2.5">
+              <ul className="mt-3 flex flex-wrap gap-2">
                 {ONBOARDING_PREP.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border-ink)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)]"
                   >
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text)]"
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--cord-accent)]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>

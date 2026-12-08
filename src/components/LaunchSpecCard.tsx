@@ -39,20 +39,28 @@ export function LaunchSpecCard({ mode = 'compact', tone = 'dark' }: LaunchSpecCa
     <div
       className={`rounded-3xl border p-6 sm:p-8 ${
         isDark
-          ? 'surface-dark border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] text-[var(--text-on-dark)]'
-          : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--shadow-elevated)]'
+          ? 'studio-dark surface-dark border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] text-[var(--text-on-dark)] shadow-[var(--shadow-elevated)]'
+          : 'border-[var(--border-ink)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--shadow-elevated)]'
       }`}
     >
-      <div className="flex flex-col gap-6 border-b border-current/10 pb-6 md:flex-row md:items-end md:justify-between">
+      <div
+        className={`flex flex-col gap-6 border-b pb-6 md:flex-row md:items-end md:justify-between ${
+          isDark ? 'border-[var(--border-dark)]' : 'border-[var(--border-ink)]'
+        }`}
+      >
         <div>
           <p
-            className={`font-mono text-xs font-semibold tracking-[0.08em] uppercase ${
+            className={`inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.1em] uppercase ${
               isDark ? 'text-[var(--accent-text-on-dark)]' : 'text-[var(--accent-text)]'
             }`}
           >
-            {LAUNCH_PACKAGE.billingSummary}
+            <span
+              className="inline-block h-2 w-2 rounded-full bg-[var(--cord-accent)]"
+              aria-hidden="true"
+            />
+            <span>{LAUNCH_PACKAGE.billingSummary}</span>
           </p>
-          <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+          <h3 className="mt-2 font-display text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl">
             {LAUNCH_PACKAGE.title}
           </h3>
           <p
@@ -64,32 +72,34 @@ export function LaunchSpecCard({ mode = 'compact', tone = 'dark' }: LaunchSpecCa
           </p>
         </div>
 
-        <div className="flex flex-col items-start md:items-end">
-          <span
-            className={`font-mono text-xs uppercase tracking-[0.06em] ${
-              isDark ? 'text-[var(--text-on-dark-muted)]' : 'text-[var(--text-muted)]'
-            }`}
-          >
+        <div
+          className={`flex flex-col items-start rounded-2xl border px-5 py-3.5 md:items-end ${
+            isDark
+              ? 'border-[var(--border-dark)] bg-[var(--bg-dark)]/80'
+              : 'studio-dark surface-dark border-[var(--border-dark)] text-[var(--text-on-dark)]'
+          }`}
+        >
+          <span className="font-mono text-xs tracking-[0.08em] text-[var(--text-on-dark-muted)] uppercase">
             Launch Price
           </span>
-          <span className="font-mono-num text-4xl font-bold tracking-tight sm:text-5xl">
+          <span className="font-mono-num mt-0.5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
             {LAUNCH_PACKAGE.price}
           </span>
         </div>
       </div>
 
-      <div className="mt-7 grid gap-6 md:grid-cols-3">
+      <div className="mt-7 grid gap-5 md:grid-cols-3">
         {LAUNCH_PACKAGE.groups.map((group) => (
           <div
             key={group.category}
             className={`rounded-2xl border p-5 ${
               isDark
-                ? 'border-[var(--border-dark)] bg-[var(--bg-dark)]/60'
-                : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]'
+                ? 'border-[var(--border-dark)] bg-[var(--bg-dark)]/70'
+                : 'border-[var(--border-ink)] bg-[var(--bg-canvas)]'
             }`}
           >
             <h4
-              className={`font-mono text-xs font-semibold tracking-[0.06em] uppercase ${
+              className={`font-mono text-xs font-semibold tracking-[0.08em] uppercase ${
                 isDark ? 'text-[var(--accent-text-on-dark)]' : 'text-[var(--accent-text)]'
               }`}
             >
@@ -114,38 +124,31 @@ export function LaunchSpecCard({ mode = 'compact', tone = 'dark' }: LaunchSpecCa
 
       {mode === 'full' ? (
         <div
-          className={`mt-7 rounded-2xl border p-5 sm:p-6 ${
+          className={`mt-6 rounded-2xl border p-5 sm:p-6 ${
             isDark
               ? 'border-[var(--border-dark)] bg-[var(--bg-dark)]/40'
-              : 'border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70'
+              : 'border-[var(--border-ink)] bg-[var(--bg-subtle)]/65'
           }`}
         >
           <div className="flex flex-col gap-1">
-            <h4 className="font-display text-base font-semibold">
-              Optional custom add-ons (scoped and priced separately)
+            <h4 className="font-display text-base font-bold">
+              Optional add-ons (scoped separately)
             </h4>
-            <p
-              className={`text-sm ${
-                isDark ? 'text-[var(--text-on-dark-muted)]' : 'text-[var(--text-secondary)]'
-              }`}
-            >
-              Select any custom features you want us to quote alongside your ₹1,999 launch site.
-            </p>
           </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
             {LAUNCH_PACKAGE.optionalAddons.map((addon) => {
               const checked = selectedAddons.includes(addon.id)
               return (
                 <label
                   key={addon.id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors ${
+                  className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition-colors ${
                     checked
                       ? isDark
-                        ? 'border-[var(--accent-text-on-dark)] bg-[var(--bg-dark-elevated)]'
-                        : 'border-[var(--accent-solid)] bg-[var(--accent-soft)]'
+                        ? 'border-[var(--cord-accent)] bg-[var(--bg-dark-elevated)]'
+                        : 'border-[var(--stone-900)] bg-[var(--accent-soft)]'
                       : isDark
-                        ? 'border-[var(--border-dark)] bg-[var(--bg-dark-elevated)]/50 hover:border-[var(--stone-500)]'
-                        : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
+                        ? 'border-[var(--border-dark)] bg-[var(--bg-dark-elevated)]/50 hover:border-[var(--border-dark-strong)]'
+                        : 'border-[var(--border-ink)] bg-[var(--bg-surface)] hover:border-[var(--border-ink-strong)]'
                   }`}
                 >
                   <input
@@ -155,7 +158,7 @@ export function LaunchSpecCard({ mode = 'compact', tone = 'dark' }: LaunchSpecCa
                     className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent-solid)]"
                   />
                   <span className="flex flex-col gap-0.5">
-                    <span className="text-sm font-medium">{addon.label}</span>
+                    <span className="text-sm font-semibold">{addon.label}</span>
                     <span
                       className={`text-xs ${
                         isDark
@@ -173,53 +176,53 @@ export function LaunchSpecCard({ mode = 'compact', tone = 'dark' }: LaunchSpecCa
         </div>
       ) : null}
 
-      <div
-        className={`mt-6 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs leading-relaxed sm:text-sm ${
-          isDark
-            ? 'border-[var(--border-dark)] bg-[var(--bg-dark)] text-[var(--text-on-dark-muted)]'
-            : 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
-        }`}
-      >
-        <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-        <p>{LAUNCH_PACKAGE.disclaimer}</p>
-      </div>
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-current/10 pt-6">
+        <div className="flex flex-wrap items-center gap-3">
+          <WhatsAppButton
+            size="lg"
+            variant={isDark ? 'dark' : 'solid'}
+            message={customWhatsappMessage}
+          >
+            {selectedAddonLabels.length > 0
+              ? `Book Launch + ${selectedAddonLabels.length} Add-on${selectedAddonLabels.length > 1 ? 's' : ''}`
+              : 'Book ₹1,999 on WhatsApp'}
+          </WhatsAppButton>
 
-      <div className="mt-7 flex flex-wrap items-center gap-3">
-        <WhatsAppButton
-          size="lg"
-          variant={isDark ? 'dark' : 'solid'}
-          message={customWhatsappMessage}
-        >
-          {selectedAddonLabels.length > 0
-            ? `Book Launch + ${selectedAddonLabels.length} Add-on${selectedAddonLabels.length > 1 ? 's' : ''} on WhatsApp`
-            : 'Book ₹1,999 Package on WhatsApp'}
-        </WhatsAppButton>
-
-        <Link
-          to={`/contact${contactSearch}`}
-          className={`btn-press inline-flex min-h-12 items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold ${
-            isDark
-              ? 'border-[var(--border-dark)] bg-[var(--bg-dark)] text-white hover:border-[var(--stone-500)]'
-              : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
-          }`}
-        >
-          <span>Send Enquiry Form</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-
-        {mode === 'compact' ? (
           <Link
-            to="/launch-package"
-            className={`inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-sm font-semibold ${
+            to={`/contact${contactSearch}`}
+            className={`btn-press inline-flex min-h-12 items-center gap-2 rounded-full border px-6 py-3 text-sm font-bold ${
               isDark
-                ? 'text-[var(--accent-text-on-dark)] hover:underline'
-                : 'text-[var(--accent-text)] hover:underline'
+                ? 'border-white/15 bg-[var(--stone-50)] text-[var(--stone-900)] hover:bg-[var(--stone-100)]'
+                : 'border-[var(--stone-900)] bg-[var(--stone-900)] text-white hover:bg-[var(--stone-800)]'
             }`}
           >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Compare custom add-ons &amp; FAQs</span>
+            <span>Send Brief</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        ) : null}
+
+          {mode === 'compact' ? (
+            <Link
+              to="/launch-package"
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold ${
+                isDark
+                  ? 'text-[var(--accent-text-on-dark)] hover:bg-white/5 hover:underline'
+                  : 'text-[var(--accent-text)] hover:bg-[var(--accent-soft)] hover:underline'
+              }`}
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              <span>Add-ons &amp; FAQs</span>
+            </Link>
+          ) : null}
+        </div>
+
+        <p
+          className={`inline-flex items-center gap-2 text-xs ${
+            isDark ? 'text-[var(--text-on-dark-muted)]' : 'text-[var(--text-muted)]'
+          }`}
+        >
+          <Info className="h-3.5 w-3.5 shrink-0 text-[var(--cord-accent)]" aria-hidden="true" />
+          <span>{LAUNCH_PACKAGE.disclaimer}</span>
+        </p>
       </div>
     </div>
   )

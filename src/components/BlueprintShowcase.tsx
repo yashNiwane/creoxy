@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import { Monitor, Smartphone, CheckCircle2, ArrowUpRight, ExternalLink } from 'lucide-react'
 import {
   BLUEPRINTS,
@@ -21,15 +21,26 @@ function ShippedScreenshotGallery({ project }: { project: BlueprintProject }) {
 
   if (!current) return null
 
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      setActiveIndex((index + 1) % screenshots.length)
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      setActiveIndex((index - 1 + screenshots.length) % screenshots.length)
+    }
+  }
+
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-xs text-[var(--text-muted)]">
-          Production Screenshots
+        <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[var(--text-muted)]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--cord-accent)]" aria-hidden="true" />
+          <span>Production Screenshots</span>
         </span>
         {screenshots.length > 1 ? (
           <div
-            className="flex flex-wrap gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1"
+            className="surface-dark flex max-w-full flex-wrap gap-1 rounded-2xl border border-white/15 bg-[var(--bg-dark)] p-1 shadow-[var(--shadow-card)] sm:rounded-full"
             role="tablist"
             aria-label={`Screenshots for ${project.title}`}
           >
@@ -41,11 +52,13 @@ function ShippedScreenshotGallery({ project }: { project: BlueprintProject }) {
                   type="button"
                   role="tab"
                   aria-selected={selected}
+                  tabIndex={selected ? 0 : -1}
                   onClick={() => setActiveIndex(idx)}
-                  className={`min-h-8 rounded-lg px-2.5 text-xs font-medium transition-colors ${
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  className={`min-h-8 rounded-full px-3 text-xs font-medium transition-colors ${
                     selected
-                      ? 'bg-[var(--stone-900)] text-white'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      ? 'bg-[var(--stone-50)] font-semibold text-[var(--stone-900)]'
+                      : 'text-[#e8e8e8] hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {shot.label}
@@ -56,17 +69,25 @@ function ShippedScreenshotGallery({ project }: { project: BlueprintProject }) {
         ) : null}
       </div>
 
-      <figure className="flex min-w-0 flex-col gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 sm:p-4">
-        <div className="overflow-hidden rounded-xl bg-[var(--bg-surface)] outline-1 -outline-offset-1 outline-black/10">
+      <figure className="studio-dark surface-dark flex min-w-0 flex-col gap-3 rounded-3xl border border-[var(--border-dark)] bg-[var(--bg-dark)] p-3 shadow-[var(--shadow-elevated)] sm:p-4">
+        <div className="flex items-center justify-between gap-3 px-1">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-white/20" />
+            <span className="h-2 w-2 rounded-full bg-white/20" />
+            <span className="h-2 w-2 rounded-full bg-[var(--cord-accent)]" />
+          </div>
+          <span className="truncate font-mono text-[11px] text-[var(--text-on-dark-muted)]">
+            {current.label}
+          </span>
+        </div>
+        <div className="overflow-hidden rounded-xl bg-[var(--bg-dark-elevated)] outline-1 -outline-offset-1 outline-white/10">
           <img
             src={current.src}
             alt={current.alt}
-            loading="lazy"
-            decoding="async"
             className="aspect-[16/9] w-full object-cover object-top"
           />
         </div>
-        <figcaption className="px-1 font-mono text-xs text-[var(--text-secondary)]">
+        <figcaption className="px-1 font-mono text-xs text-[var(--text-on-dark-muted)]">
           {current.caption}
         </figcaption>
       </figure>
@@ -86,9 +107,9 @@ function BlueprintPreviewFrame({
   const isMobile = viewport === 'mobile'
 
   return (
-    <div className="flex min-w-0 flex-col items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 sm:p-6">
+    <div className="studio-dark surface-dark flex min-w-0 flex-col items-center justify-center rounded-3xl border border-[var(--border-dark)] bg-[var(--bg-dark)] p-3.5 shadow-[var(--shadow-elevated)] sm:p-6">
       <div
-        className={`w-full min-w-0 overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] motion-safe:transition-[max-width] motion-safe:duration-200 ${
+        className={`w-full min-w-0 overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--shadow-card)] motion-safe:transition-[max-width] motion-safe:duration-200 ${
           isMobile ? 'max-w-[300px]' : 'max-w-full'
         }`}
       >
@@ -182,7 +203,7 @@ export function BlueprintShowcase({
     <div className="flex flex-col gap-8">
       {showFilters ? (
         <div
-          className="flex flex-wrap items-center gap-2"
+          className="surface-dark inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-2xl border border-white/15 bg-[var(--bg-dark)] p-1 shadow-[var(--shadow-card)] sm:rounded-full"
           role="group"
           aria-label="Filter projects by category"
         >
@@ -194,10 +215,10 @@ export function BlueprintShowcase({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setActiveCategory(category)}
-                className={`btn-press min-h-10 rounded-xl border px-4 py-2 text-sm font-medium ${
+                className={`btn-press min-h-9 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                   active
-                    ? 'border-[var(--stone-900)] bg-[var(--stone-900)] text-white'
-                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                    ? 'bg-[var(--stone-50)] font-semibold text-[var(--stone-900)]'
+                    : 'text-[#e8e8e8] hover:bg-white/10 hover:text-white'
                 }`}
               >
                 {category}
@@ -213,11 +234,11 @@ export function BlueprintShowcase({
           return (
             <article
               key={project.id}
-              className="grid min-w-0 gap-6 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)] sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-8"
+              className="grid min-w-0 gap-6 rounded-3xl border border-[var(--border-ink)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)] sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-8"
             >
               <div className="flex min-w-0 flex-col gap-5 lg:col-span-5">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-mono-num text-xs font-semibold text-[var(--accent-text)]">
+                  <span className="charm-badge inline-flex h-8 w-8 items-center justify-center font-mono-num text-xs font-bold text-[var(--cord-accent)]">
                     0{index + 1}
                   </span>
                   <span
@@ -232,37 +253,34 @@ export function BlueprintShowcase({
                 </div>
 
                 <div>
-                  <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--text-primary)]">
+                  <h3 className="font-display text-2xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)]">
                     {project.title}
                   </h3>
-                  <p className="mt-1.5 text-sm font-medium text-[var(--text-primary)]">
+                  <p className="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">
                     {project.tagline}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {project.description}
                   </p>
                 </div>
 
-                <ul className="flex flex-col gap-2">
+                <div className="flex flex-wrap gap-2">
                   {project.highlights.map((highlight) => (
-                    <li
+                    <span
                       key={highlight}
-                      className="flex items-start gap-2 text-sm text-[var(--text-secondary)]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-text)]"
                     >
                       <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text)]"
+                        className="h-3.5 w-3.5 shrink-0"
                         aria-hidden="true"
                       />
                       <span>{highlight}</span>
-                    </li>
+                    </span>
                   ))}
-                </ul>
+                </div>
 
                 <div className="flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
                     <span
                       key={tech.label}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-ink)] bg-[var(--bg-canvas)] px-3 py-1 font-mono text-xs text-[var(--text-primary)]"
                     >
                       {tech.icon ? (
                         <TechIcon name={tech.icon} className="h-3.5 w-3.5 text-[var(--accent-text)]" />
@@ -286,7 +304,7 @@ export function BlueprintShowcase({
                       href={project.projectUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                      className="btn-press inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--border-ink-strong)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                     >
                       <span>Project write-up</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -305,7 +323,7 @@ export function BlueprintShowcase({
                         Interactive UI Preview
                       </span>
                       <div
-                        className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1"
+                        className="surface-dark inline-flex rounded-full border border-white/15 bg-[var(--bg-dark)] p-1"
                         role="group"
                         aria-label={`Preview screen width for ${project.title}`}
                       >
@@ -315,10 +333,10 @@ export function BlueprintShowcase({
                           onClick={() =>
                             setViewports((prev) => ({ ...prev, [project.id]: 'desktop' }))
                           }
-                          className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors ${
+                          className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors ${
                             viewport === 'desktop'
-                              ? 'bg-[var(--stone-900)] text-white'
-                              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                              ? 'bg-[var(--stone-50)] font-semibold text-[var(--stone-900)]'
+                              : 'text-[#e8e8e8] hover:text-white'
                           }`}
                         >
                           <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
@@ -330,10 +348,10 @@ export function BlueprintShowcase({
                           onClick={() =>
                             setViewports((prev) => ({ ...prev, [project.id]: 'mobile' }))
                           }
-                          className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors ${
+                          className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors ${
                             viewport === 'mobile'
-                              ? 'bg-[var(--stone-900)] text-white'
-                              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                              ? 'bg-[var(--stone-50)] font-semibold text-[var(--stone-900)]'
+                              : 'text-[#e8e8e8] hover:text-white'
                           }`}
                         >
                           <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />

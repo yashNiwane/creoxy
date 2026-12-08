@@ -35,13 +35,22 @@
   --bg-subtle: var(--stone-100);
   --bg-muted: var(--stone-200);
   --border-subtle: var(--stone-200);
+  --border-ink: rgba(20, 17, 15, 0.11);
+  --border-ink-strong: rgba(20, 17, 15, 0.24);
   --border-control: #8a8077;
   --border-strong: var(--stone-300);
 
-  /* Semantic tokens: dark contrast bands & footer */
+  /* Semantic tokens: dark contrast bands & footer (matched to PendulumHero carbon ink) */
   --bg-dark: var(--stone-900);
   --bg-dark-elevated: var(--stone-800);
-  --border-dark: #332b26;
+  --border-dark: rgba(255, 255, 255, 0.13);
+  --border-dark-strong: rgba(255, 255, 255, 0.24);
+  --studio-glow: radial-gradient(
+    120% 80% at 50% 0%,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0) 58%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
 
   /* Semantic tokens: text */
   --text-primary: var(--stone-900);
@@ -54,7 +63,8 @@
   --accent-solid: var(--ember-600);
   --accent-solid-hover: var(--ember-700);
   --accent-text: var(--ember-700);
-  --accent-text-on-dark: var(--ember-400);
+  --accent-text-on-dark: var(--ember-500);
+  --cord-accent: var(--ember-500);
   --accent-soft: var(--ember-50);
   --accent-border: #f3c4a0;
   --accent-glow: var(--ember-500);
@@ -71,11 +81,16 @@
   --focus-ring: var(--ember-600);
   --focus-ring-on-dark: var(--ember-400);
   --shadow-card:
-    0 1px 2px rgba(20, 17, 15, 0.04),
-    0 8px 24px -6px rgba(20, 17, 15, 0.06);
+    0 1px 2px rgba(20, 17, 15, 0.05),
+    0 10px 26px -8px rgba(20, 17, 15, 0.07);
   --shadow-elevated:
-    0 2px 6px rgba(20, 17, 15, 0.06),
-    0 20px 44px -12px rgba(20, 17, 15, 0.12);
+    0 2px 6px rgba(20, 17, 15, 0.08),
+    0 22px 48px -14px rgba(20, 17, 15, 0.16);
+  --shadow-dock: 0 12px 28px -8px rgba(20, 17, 15, 0.45);
+  --shadow-charm:
+    inset 0 1px 2px rgba(255, 255, 255, 0.22),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+    0 12px 24px -8px rgba(20, 17, 15, 0.42);
 
   /* Radii & layout */
   --radius-sm: 0.5rem;

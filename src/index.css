@@ -77,6 +77,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Carbon studio surface and beveled squircle charm matched to PendulumHero */
+.studio-dark {
+  background-color: var(--bg-dark);
+  background-image: var(--studio-glow);
+  color: var(--text-on-dark);
+}
+
+.charm-badge {
+  border-radius: 28%;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-dark);
+  box-shadow: var(--shadow-charm);
+}
+
 /* Tactile press feedback honoring disabled state and reduced motion */
 .btn-press {
   -webkit-tap-highlight-color: transparent;

@@ -1,3 +1,12 @@
+import serviceWebsiteVisual from '../assets/visuals/service-website.webp'
+import serviceWebappVisual from '../assets/visuals/service-webapp.webp'
+import serviceMobileVisual from '../assets/visuals/service-mobile.webp'
+import serviceAiVisual from '../assets/visuals/service-ai.webp'
+import serviceCustomVisual from '../assets/visuals/service-custom.webp'
+import launchPackageVisual from '../assets/visuals/launch-package.webp'
+
+export const LAUNCH_PACKAGE_VISUAL = launchPackageVisual
+
 export const BRAND = {
   name: 'Creoxy',
   tagline: 'Web development and digital solutions agency',
@@ -35,6 +44,7 @@ export interface ServiceItem {
   deliverables: string[]
   bestFor: string
   whatsappPrompt: string
+  visual: string
 }
 
 export const SERVICES: ServiceItem[] = [
@@ -42,81 +52,81 @@ export const SERVICES: ServiceItem[] = [
     id: 'website-development',
     code: '01',
     title: 'Website Development',
-    summary:
-      'Fast, structured business websites designed so visitors understand what you offer and message or call you directly.',
-    outcome: 'Clear pages, mobile-first speed, clean SEO metadata, and direct WhatsApp lead capture.',
+    summary: 'Fast business websites built to convert.',
+    outcome: 'Mobile-first speed, clean SEO, and WhatsApp lead capture.',
     deliverables: [
-      'Custom responsive layouts for mobile, tablet, and desktop',
-      'Core company pages, product or service listings, and enquiry forms',
-      'Technical SEO setup, Open Graph tags, and SSL deployment',
-      'Google Maps embed and WhatsApp enquiry routing',
+      'Responsive mobile UI',
+      'Core business pages',
+      'WhatsApp & Maps',
+      'SEO & SSL ready',
     ],
-    bestFor: 'Local businesses, clinics, service firms, and growing brands launching online.',
+    bestFor: 'Local brands & clinics',
     whatsappPrompt: 'Hello Creoxy, I want to enquire about Website Development.',
+    visual: serviceWebsiteVisual,
   },
   {
     id: 'web-applications',
     code: '02',
     title: 'Web Applications',
-    summary:
-      'Browser-based software tailored to your workflows, including booking portals, client dashboards, inventory views, and admin panels.',
-    outcome: 'Replace scattered spreadsheets and manual updates with one reliable workspace.',
+    summary: 'Custom portals, dashboards & booking tools.',
+    outcome: 'Replace spreadsheets with one fast browser workspace.',
     deliverables: [
-      'Role-based dashboards, tables, search, and account flows',
-      'Backend API integration, authentication, and structured databases',
-      'Automated notifications, PDF receipts, or operational reporting',
-      'Clean TypeScript architecture built for long-term updates',
+      'Booking & portals',
+      'Admin dashboards',
+      'Auth & database APIs',
+      'Automated alerts',
     ],
-    bestFor: 'Businesses with booking operations, recurring clients, or internal operations.',
+    bestFor: 'Booking & ops teams',
     whatsappPrompt: 'Hello Creoxy, I want to discuss a custom Web Application.',
+    visual: serviceWebappVisual,
   },
   {
     id: 'mobile-applications',
     code: '03',
     title: 'Mobile Applications',
-    summary:
-      'Android and iOS applications engineered for field teams, customer ordering, appointments, and repeat service usage.',
-    outcome: 'Pocket-ready access for customers and staff with reliable state handling and clear navigation.',
+    summary: 'Android & iOS apps built for daily speed.',
+    outcome: 'Smooth mobile apps shipped to Play Store & App Store.',
     deliverables: [
-      'Cross-platform Android and iOS interface architecture',
-      'Push alerts, user accounts, booking flows, and media uploads',
-      'Offline-aware caching for unstable mobile networks',
-      'Store build preparation, icons, and release support',
+      'Android & iOS builds',
+      'Accounts & push alerts',
+      'Offline caching',
+      'Store release ready',
     ],
-    bestFor: 'Service networks, delivery teams, customer loyalty apps, and field operations.',
+    bestFor: 'Consumer & field apps',
     whatsappPrompt: 'Hello Creoxy, I want to enquire about building a Mobile Application.',
+    visual: serviceMobileVisual,
   },
   {
     id: 'ai-automation',
     code: '04',
     title: 'AI Automation',
-    summary:
-      'Practical AI assistants and workflow automation that answer common customer questions, qualify enquiries, and route structured briefs.',
-    outcome: 'Faster response times on WhatsApp and web forms while keeping human handoff clean.',
+    summary: '24/7 AI chat, voice & lead routing.',
+    outcome: 'Instant WhatsApp & web replies with clean human handoff.',
     deliverables: [
-      'Document-grounded chat assistants trained on your real catalog and FAQs',
-      'Automated WhatsApp and web lead qualification flows',
-      'Structured intake summaries routed straight to your inbox or sheet',
-      'Guardrails so responses stay factual and escalate when needed',
+      'Catalog AI chat',
+      'WhatsApp triage',
+      'Voice & chat flows',
+      'Lead brief routing',
     ],
-    bestFor: 'Teams handling repetitive WhatsApp questions, quotes, or document intake.',
+    bestFor: 'High-volume lead teams',
     whatsappPrompt: 'Hello Creoxy, I want to automate workflows with AI Automation.',
+    visual: serviceAiVisual,
   },
   {
     id: 'custom-digital-solutions',
     code: '05',
     title: 'Custom Digital Solutions',
-    summary:
-      'Targeted engineering when off-the-shelf templates fall short, from payment and CRM wiring to rebuilding slow legacy sites.',
-    outcome: 'One connected stack where your site, forms, payments, and customer tools stay in sync.',
+    summary: 'Payments, CRM sync & tailored upgrades.',
+    outcome: 'One connected stack across your site, tools & checkout.',
     deliverables: [
-      'Payment gateway, CRM, webhook, and third-party API integrations',
-      'Legacy site performance cleanup and accessibility fixes',
-      'Custom quote calculators, catalog filters, and multi-step forms',
-      'Ongoing feature iterations scoped transparently per milestone',
+      'Payments & CRM sync',
+      'Speed rebuilds',
+      'Custom calculators',
+      'API integrations',
     ],
-    bestFor: 'Teams needing specific integrations or upgrades on existing systems.',
+    bestFor: 'Custom tech stacks',
     whatsappPrompt: 'Hello Creoxy, I need a Custom Digital Solution for my business.',
+    visual: serviceCustomVisual,
   },
 ]
 
@@ -128,78 +138,75 @@ export interface LaunchPackageGroup {
 export const LAUNCH_PACKAGE = {
   title: 'Business Website Launch Package',
   price: '₹1,999',
-  billingSummary: 'First-year starter launch',
-  description:
-    'Everything a business needs to go live with a credible website, custom domain, hosting, SSL, and a full year of maintenance.',
+  billingSummary: 'Year-one launch',
+  description: 'Complete business website, 1-year domain, hosting, SSL, and maintenance.',
   disclaimer:
-    'Custom functionality and additional features are charged separately. Renewal charges apply at the then-current applicable charges.',
+    'Custom features priced separately. Year-two renewals apply at standard rates.',
   whatsappPrompt:
     'Hello Creoxy, I want to book the ₹1,999 Business Website Launch Package.',
   allItems: [
-    'Responsive business website',
-    'One-year domain',
-    'One-year hosting',
-    'One-year website maintenance',
+    'Responsive website',
+    '1-year domain',
+    '1-year hosting',
+    '1-year maintenance',
     'Basic support',
-    'Home, About, Services, and Contact pages',
-    'Product/service listings',
-    'Contact and enquiry form',
+    'Home, About, Services & Contact',
+    'Product / service listings',
+    'Enquiry form',
     'WhatsApp integration',
-    'Google Maps integration',
-    'Social media links',
+    'Google Maps',
+    'Social links',
     'Basic SEO setup',
-    'SSL and deployment',
+    'SSL & deployment',
   ],
   groups: [
     {
       category: 'Pages & Content',
       items: [
-        'Responsive business website',
-        'Home, About, Services, and Contact pages',
-        'Product/service listings',
+        'Responsive business site',
+        'Home, About, Services, Contact',
+        'Product & service listings',
       ],
     },
     {
-      category: 'Lead & Local Integrations',
+      category: 'Leads & Local',
       items: [
-        'Contact and enquiry form',
+        'Contact & enquiry form',
         'WhatsApp integration',
-        'Google Maps integration',
+        'Google Maps embed',
         'Social media links',
       ],
     },
     {
-      category: 'Hosting, Domain & Care (1 Year)',
+      category: '1-Year Included',
       items: [
-        'One-year domain',
-        'One-year hosting',
-        'One-year website maintenance',
-        'Basic support',
-        'Basic SEO setup',
-        'SSL and deployment',
+        '1-year domain & hosting',
+        '1-year site maintenance',
+        'SSL & deployment',
+        'Basic SEO & support',
       ],
     },
   ] as LaunchPackageGroup[],
   optionalAddons: [
     {
       id: 'extra-pages',
-      label: 'Additional custom pages or detailed case pages',
-      note: 'Scoped separately based on content volume',
+      label: 'Extra custom pages',
+      note: 'Scoped by content size',
     },
     {
       id: 'payments-cart',
-      label: 'Online checkout, payment gateway, or user login',
-      note: 'Scoped under Web Applications',
+      label: 'Checkout, payments or login',
+      note: 'Web Application add-on',
     },
     {
       id: 'ai-chat',
-      label: 'Automated AI enquiry assistant trained on your catalog',
-      note: 'Scoped under AI Automation',
+      label: 'AI enquiry assistant',
+      note: 'AI Automation add-on',
     },
     {
       id: 'booking-engine',
-      label: 'Custom calendar booking or inventory portal',
-      note: 'Scoped under Custom Digital Solutions',
+      label: 'Booking or inventory portal',
+      note: 'Custom Solution add-on',
     },
   ],
 }
@@ -213,27 +220,23 @@ export interface ProcessStep {
 export const WORK_PROCESS: ProcessStep[] = [
   {
     step: '01',
-    title: 'Clear scope before code',
-    detail:
-      'You speak directly with the people building your product. We map pages, features, and pricing upfront so nothing surprises you mid-project.',
+    title: 'Clear Scope',
+    detail: 'Fixed deliverables and pricing upfront.',
   },
   {
     step: '02',
-    title: 'Built for real screens',
-    detail:
-      'Every interface is tested at 320px mobile, tablet, and desktop widths with readable type, accessible contrast, and fast loading assets.',
+    title: 'Fast Build',
+    detail: 'Tested across mobile and desktop screens.',
   },
   {
     step: '03',
-    title: 'Lead-ready by default',
-    detail:
-      'Forms validate cleanly, phone numbers open directly, and WhatsApp links pass structured enquiry context so you spend less time chasing details.',
+    title: 'Lead Ready',
+    detail: 'WhatsApp, forms, and Maps wired in.',
   },
   {
     step: '04',
-    title: 'Clean launch and care',
-    detail:
-      'We handle domain setup, SSL certificates, deployment, and post-launch support without forcing unnecessary complexity onto your team.',
+    title: 'Live & Care',
+    detail: 'Domain, SSL, deploy, and year-one care.',
   },
 ]
 
@@ -244,23 +247,23 @@ export interface FaqItem {
 
 export const LAUNCH_FAQS: FaqItem[] = [
   {
-    question: 'What exactly is covered in the ₹1,999 Business Website Launch Package?',
+    question: 'What is included in ₹1,999?',
     answer:
-      'It includes a responsive business website with Home, About, Services, and Contact pages, product/service listings, an enquiry form, WhatsApp integration, Google Maps integration, social media links, basic SEO setup, SSL and deployment, plus one-year domain, one-year hosting, one-year website maintenance, and basic support.',
+      'A responsive 4-page site, listings, enquiry form, WhatsApp, Google Maps, SEO, SSL, plus 1-year domain, hosting, and maintenance.',
   },
   {
-    question: 'What happens if I need extra pages, custom logins, or online payments?',
+    question: 'What if I need payments, login, or extra pages?',
     answer:
-      'Custom functionality and additional features beyond the standard launch scope are charged separately. We confirm any extra scope and price with you before starting work.',
+      'Custom features beyond the starter scope are quoted and confirmed separately before work begins.',
   },
   {
-    question: 'How do renewals work after the first year?',
+    question: 'How do year-two renewals work?',
     answer:
-      'Your domain, hosting, and website maintenance are covered for the first year inside the launch offer. Renewal charges after year one apply at the then-current applicable charges.',
+      'Year one is covered inside ₹1,999. Renewals from year two onward apply at standard domain and hosting rates.',
   },
   {
-    question: 'What do I need to share to start?',
+    question: 'What do I share to get started?',
     answer:
-      'Send your business name, logo (if you have one), a list of your products or services, your contact phone or WhatsApp number, and your Google Maps location link. If you are missing copy, we help structure it clearly.',
+      'Just your business name, services list, phone/WhatsApp number, and Google Maps link.',
   },
 ]

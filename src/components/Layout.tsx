@@ -34,12 +34,8 @@ export function Layout({ children }: LayoutProps) {
   const footerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    if (!isHome) {
-      setOverHero(false)
-      return
-    }
     const checkScroll = () => {
-      const heroThreshold = Math.max(320, window.innerHeight - 100)
+      const heroThreshold = isHome ? Math.max(320, window.innerHeight - 100) : 180
       setOverHero(window.scrollY < heroThreshold)
     }
     checkScroll()
@@ -109,32 +105,24 @@ export function Layout({ children }: LayoutProps) {
 
       <header
         ref={headerRef}
-        className={`${
-          isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0'
-        } z-40 transition-colors duration-200 ${
+        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${
           overHero
             ? 'border-b border-transparent bg-transparent'
-            : 'border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 backdrop-blur-md'
+            : 'border-b border-[var(--border-ink)] bg-[var(--bg-canvas)]/90 backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex h-[var(--header-height)] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className={`rounded-xl px-2.5 py-1 transition-colors ${
-              overHero ? 'bg-[#121212]/90 text-white shadow-md ring-1 ring-white/15 backdrop-blur-sm' : ''
-            }`}
+            className="surface-dark rounded-2xl border border-white/15 bg-[var(--bg-dark)]/92 px-3 py-1.5 text-[var(--text-on-dark)] shadow-[var(--shadow-dock)] backdrop-blur-md transition-colors hover:bg-[var(--bg-dark)]"
             aria-label="Creoxy Home"
           >
-            <BrandLogo tone={overHero ? 'dark' : 'light'} size="md" />
+            <BrandLogo tone="dark" size="md" />
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className={`hidden items-center gap-1 lg:flex ${
-              overHero
-                ? 'rounded-full bg-[#121212]/90 p-1 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] ring-1 ring-white/15 backdrop-blur-sm'
-                : ''
-            }`}
+            className="surface-dark hidden items-center gap-1 rounded-full border border-white/15 bg-[var(--bg-dark)]/92 p-1 shadow-[var(--shadow-dock)] backdrop-blur-md lg:flex"
           >
             {navItems.map((item) => (
               <NavLink
@@ -142,17 +130,11 @@ export function Layout({ children }: LayoutProps) {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  overHero
-                    ? `rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
-                        isActive
-                          ? 'bg-white text-[#111111]'
-                          : 'text-[#e8e8e8] hover:bg-white/10 hover:text-white'
-                      }`
-                    : `rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${
-                        isActive
-                          ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)]'
-                          : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]/70 hover:text-[var(--text-primary)]'
-                      }`
+                  `rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                    isActive
+                      ? 'bg-[var(--stone-50)] font-semibold text-[var(--stone-900)]'
+                      : 'text-[#e8e8e8] hover:bg-white/10 hover:text-white'
+                  }`
                 }
               >
                 {item.label}
@@ -164,11 +146,7 @@ export function Layout({ children }: LayoutProps) {
             <div
               role="group"
               aria-label="Language"
-              className={`inline-flex items-center rounded-full p-0.5 ${
-                overHero
-                  ? 'bg-[#121212]/90 shadow-md backdrop-blur-sm'
-                  : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)]'
-              }`}
+              className="surface-dark inline-flex items-center rounded-full border border-white/15 bg-[var(--bg-dark)]/92 p-1 shadow-[var(--shadow-dock)] backdrop-blur-md"
             >
               {LANGUAGE_OPTIONS.map((opt) => (
                 <button
@@ -178,12 +156,8 @@ export function Layout({ children }: LayoutProps) {
                   onClick={() => setLang(opt.code)}
                   className={`min-h-8 rounded-full px-2.5 font-mono text-xs font-semibold transition-colors ${
                     lang === opt.code
-                      ? overHero
-                        ? 'bg-white text-[#111111]'
-                        : 'bg-[var(--stone-900)] text-white'
-                      : overHero
-                        ? 'text-[#e8e8e8] hover:text-white'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      ? 'bg-[var(--stone-50)] text-[var(--stone-900)]'
+                      : 'text-[#e8e8e8] hover:text-white'
                   }`}
                 >
                   {opt.nativeLabel}
@@ -193,20 +167,21 @@ export function Layout({ children }: LayoutProps) {
 
             <WhatsAppButton
               size="sm"
-              variant={overHero ? 'dark' : 'outline'}
-              className="rounded-full"
+              variant="dark"
+              className="rounded-full shadow-[var(--shadow-dock)]"
               message={BRAND.defaultWhatsappMessage}
             >
               {t.nav.whatsapp}
             </WhatsAppButton>
             <Link
               to="/launch-package"
-              className={`btn-press inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white ${
+              className={`btn-press inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white shadow-[var(--shadow-dock)] transition-colors ${
                 overHero
-                  ? 'bg-[#14110F] hover:bg-[#2a0c03]'
+                  ? 'surface-dark border border-white/15 bg-[var(--bg-dark)]/95 hover:bg-[var(--bg-dark-elevated)]'
                   : 'bg-[var(--accent-solid)] hover:bg-[var(--accent-solid-hover)]'
               }`}
             >
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--cord-accent)]" aria-hidden="true" />
               <span className="tabular-nums">{t.nav.launchCta}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -215,11 +190,7 @@ export function Layout({ children }: LayoutProps) {
           <button
             ref={menuButtonRef}
             type="button"
-            className={`btn-press inline-flex h-11 w-11 items-center justify-center rounded-xl lg:hidden ${
-              overHero
-                ? 'bg-[#121212]/90 text-white shadow-md'
-                : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
-            }`}
+            className="surface-dark btn-press inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-[var(--bg-dark)]/92 text-white shadow-[var(--shadow-dock)] backdrop-blur-md lg:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -243,20 +214,20 @@ export function Layout({ children }: LayoutProps) {
           className="fixed inset-0 z-50 flex justify-end lg:hidden"
         >
           <div
-            className="fixed inset-0 bg-[var(--stone-900)]/55 backdrop-blur-xs"
+            className="fixed inset-0 bg-[var(--stone-900)]/65 backdrop-blur-xs"
             aria-hidden="true"
             onClick={closeDrawer}
           />
-          <div className="relative z-10 flex h-dvh w-full max-w-xs flex-col justify-between overflow-y-auto overscroll-contain border-l border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6 shadow-2xl">
+          <div className="studio-dark surface-dark relative z-10 flex h-dvh w-full max-w-xs flex-col justify-between overflow-y-auto overscroll-contain border-l border-[var(--border-dark)] bg-[var(--bg-dark)] p-6 text-[var(--text-on-dark)] shadow-2xl">
             <div className="flex flex-col gap-6">
-              <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
-                <BrandLogo tone="light" size="sm" />
+              <div className="flex items-center justify-between border-b border-[var(--border-dark)] pb-4">
+                <BrandLogo tone="dark" size="sm" />
                 <button
                   ref={closeButtonRef}
                   type="button"
                   onClick={closeDrawer}
                   aria-label="Close navigation menu"
-                  className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
+                  className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] text-white hover:border-[var(--border-dark-strong)]"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -270,10 +241,10 @@ export function Layout({ children }: LayoutProps) {
                     end={item.to === '/'}
                     onClick={() => setMenuOpen(false)}
                     className={({ isActive }) =>
-                      `flex min-h-11 items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium transition-colors duration-150 ${
+                      `flex min-h-11 items-center justify-between rounded-full px-4 py-2.5 text-base font-medium transition-colors duration-150 ${
                         isActive
-                          ? 'bg-[var(--stone-900)] text-white'
-                          : 'text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
+                          ? 'bg-[var(--stone-50)] font-semibold text-[var(--stone-900)]'
+                          : 'text-[var(--text-on-dark)] hover:bg-white/10'
                       }`
                     }
                   >
@@ -282,17 +253,17 @@ export function Layout({ children }: LayoutProps) {
                 ))}
               </nav>
 
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2">
+              <div className="flex items-center justify-between gap-1.5 rounded-full border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] p-1.5">
                 {LANGUAGE_OPTIONS.map((opt) => (
                   <button
                     key={opt.code}
                     type="button"
                     aria-pressed={lang === opt.code}
                     onClick={() => setLang(opt.code)}
-                    className={`min-h-9 flex-1 rounded-lg px-2 text-xs font-semibold transition-colors ${
+                    className={`min-h-9 flex-1 rounded-full px-2 text-xs font-semibold transition-colors ${
                       lang === opt.code
-                        ? 'bg-[var(--stone-900)] text-white'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        ? 'bg-[var(--stone-50)] text-[var(--stone-900)]'
+                        : 'text-[var(--text-on-dark-muted)] hover:text-white'
                     }`}
                   >
                     {opt.label}
@@ -301,18 +272,18 @@ export function Layout({ children }: LayoutProps) {
               </div>
             </div>
 
-            <div className="flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-5">
+            <div className="flex flex-col gap-3 border-t border-[var(--border-dark)] pt-5">
               <Link
                 to="/launch-package"
                 onClick={() => setMenuOpen(false)}
-                className="btn-press inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--accent-solid)] px-4 py-3 text-sm font-semibold text-white"
+                className="btn-press inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--accent-solid)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-solid-hover)]"
               >
                 <span className="tabular-nums">Launch Website at ₹1,999</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <WhatsAppButton
                 size="md"
-                variant="solid"
+                variant="dark"
                 className="w-full"
                 message={BRAND.defaultWhatsappMessage}
               >
@@ -320,9 +291,9 @@ export function Layout({ children }: LayoutProps) {
               </WhatsAppButton>
               <a
                 href={BRAND.phoneHref}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--text-on-dark)] hover:border-[var(--border-dark-strong)]"
               >
-                <Phone className="h-4 w-4" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-[var(--accent-text-on-dark)]" aria-hidden="true" />
                 <span className="tabular-nums">{BRAND.phoneDisplay}</span>
               </a>
             </div>
@@ -336,12 +307,12 @@ export function Layout({ children }: LayoutProps) {
 
       <footer
         ref={footerRef}
-        className="surface-dark border-t border-[var(--border-dark)] bg-[var(--bg-dark)] text-[var(--text-on-dark)]"
+        className="studio-dark surface-dark border-t-2 border-[var(--cord-accent)] bg-[var(--bg-dark)] text-[var(--text-on-dark)]"
       >
         <div className="mx-auto max-w-7xl px-4 pt-14 pb-20 sm:px-6 sm:py-16 lg:px-8">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
             <div className="flex flex-col gap-5 lg:col-span-5">
-              <Link to="/" className="w-fit rounded-lg">
+              <Link to="/" className="w-fit rounded-xl">
                 <BrandLogo tone="dark" size="md" />
               </Link>
               <p className="max-w-md text-sm leading-relaxed text-[var(--text-on-dark-muted)]">
@@ -357,7 +328,7 @@ export function Layout({ children }: LayoutProps) {
                 </WhatsAppButton>
                 <a
                   href={BRAND.phoneHref}
-                  className="btn-press inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] px-3.5 py-2 text-sm font-medium text-[var(--text-on-dark)] hover:border-[var(--stone-500)]"
+                  className="btn-press inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] px-4 py-2 text-sm font-medium text-[var(--text-on-dark)] hover:border-[var(--border-dark-strong)]"
                 >
                   <Phone className="h-4 w-4 text-[var(--accent-text-on-dark)]" aria-hidden="true" />
                   <span className="tabular-nums">{BRAND.phoneDisplay}</span>
@@ -366,8 +337,9 @@ export function Layout({ children }: LayoutProps) {
             </div>
 
             <div className="lg:col-span-3">
-              <h3 className="font-mono text-xs font-semibold tracking-[0.08em] text-[var(--accent-text-on-dark)] uppercase">
-                {t.footer.navigation}
+              <h3 className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.1em] text-[var(--accent-text-on-dark)] uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--cord-accent)]" aria-hidden="true" />
+                <span>{t.footer.navigation}</span>
               </h3>
               <ul className="mt-4 flex flex-col gap-2.5 text-sm">
                 {navItems.map((item) => (
@@ -384,15 +356,16 @@ export function Layout({ children }: LayoutProps) {
             </div>
 
             <div className="lg:col-span-4">
-              <h3 className="font-mono text-xs font-semibold tracking-[0.08em] text-[var(--accent-text-on-dark)] uppercase">
-                {t.footer.launchOffer}
+              <h3 className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.1em] text-[var(--accent-text-on-dark)] uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--cord-accent)]" aria-hidden="true" />
+                <span>{t.footer.launchOffer}</span>
               </h3>
-              <div className="mt-4 rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] p-5">
+              <div className="mt-4 rounded-3xl border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] p-6">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-display text-base font-semibold text-white">
+                  <span className="font-display text-base font-bold text-white">
                     {t.footer.launchName}
                   </span>
-                  <span className="font-mono-num text-lg font-bold text-[var(--accent-text-on-dark)]">
+                  <span className="font-mono-num text-xl font-bold text-[var(--accent-text-on-dark)]">
                     ₹1,999
                   </span>
                 </div>
@@ -401,10 +374,10 @@ export function Layout({ children }: LayoutProps) {
                 </p>
                 <Link
                   to="/launch-package"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-text-on-dark)] hover:underline"
+                  className="btn-press mt-5 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[var(--stone-50)] px-4 py-2 text-xs font-bold text-[var(--stone-900)] hover:bg-[var(--stone-100)]"
                 >
                   <span>{t.footer.inspectPackage}</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -425,8 +398,8 @@ export function Layout({ children }: LayoutProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Creoxy on WhatsApp"
-        className={`btn-press fixed right-4 bottom-4 z-30 min-h-12 items-center gap-2 rounded-full bg-[var(--wa-solid)] px-4 py-3 text-sm font-semibold text-white shadow-lg ring-1 ring-black/10 hover:bg-[var(--wa-solid-hover)] sm:right-6 sm:bottom-6 ${
-          overHero ? 'hidden sm:inline-flex' : 'inline-flex'
+        className={`btn-press fixed right-4 bottom-4 z-30 min-h-12 items-center gap-2 rounded-full border border-white/15 bg-[var(--wa-solid)] px-4 py-3 text-sm font-semibold text-white shadow-[var(--shadow-dock)] hover:bg-[var(--wa-solid-hover)] sm:right-6 sm:bottom-6 ${
+          isHome && overHero ? 'hidden sm:inline-flex' : 'inline-flex'
         }`}
       >
         <TechIcon name="whatsapp" className="h-5 w-5 shrink-0" />
