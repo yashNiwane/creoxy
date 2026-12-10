@@ -14,15 +14,8 @@ const QUESTIONS = [
   'Launch at ₹1,999?',
 ]
 
-const QUESTION_PALETTES = [
-  '#14110f',
-  '#172554',
-  '#064e3b',
-  '#3b0764',
-  '#c93800',
-]
-
 const BG_COLOR = '#faf8f5'
+const RIGHT_BG_COLOR = '#14110f'
 const LEFT_TEXT_COLOR = '#14110f'
 const RIGHT_TEXT_COLOR = '#faf8f5'
 const BUTTON_BG = '#14110f'
@@ -215,7 +208,7 @@ export function PendulumHero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
-          background: QUESTION_PALETTES[questionIndex % QUESTION_PALETTES.length],
+          background: RIGHT_BG_COLOR,
         }}
       />
 
