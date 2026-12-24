@@ -13,11 +13,11 @@ interface WhatsAppButtonProps {
 
 const VARIANT_CLASSES = {
   solid:
-    'bg-[var(--wa-solid)] text-white border border-black/10 hover:bg-[var(--wa-solid-hover)] shadow-sm',
+    'bg-emerald-700 text-white border border-emerald-800/15 hover:bg-emerald-800 shadow-[0_1px_2px_rgba(21,128,61,0.18),0_6px_16px_-6px_rgba(21,128,61,0.35)]',
   outline:
-    'bg-[var(--bg-surface)] text-[var(--wa-text)] border border-[var(--wa-solid)] hover:bg-[var(--wa-soft)]',
+    'bg-white text-emerald-800 border border-emerald-600/35 hover:bg-emerald-50 hover:border-emerald-600/60 shadow-2xs',
   dark:
-    'bg-[var(--wa-solid)] text-white border border-white/15 hover:bg-[var(--wa-solid-hover)] shadow-sm',
+    'bg-emerald-700 text-white border border-emerald-800/15 hover:bg-emerald-800 shadow-[0_1px_2px_rgba(21,128,61,0.18),0_6px_16px_-6px_rgba(21,128,61,0.35)]',
 } as const
 
 const SIZE_CLASSES = {

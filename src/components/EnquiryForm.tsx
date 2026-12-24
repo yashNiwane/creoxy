@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Check, Copy, Send, RotateCcw } from 'lucide-react'
 import { WhatsAppButton } from './WhatsAppButton'
+import { BorderBeam } from './ui/border-beam'
 import { useLanguage } from '../i18n/LanguageContext'
 
 interface FormValues {
@@ -139,29 +140,33 @@ export function EnquiryForm() {
   }
 
   const inputBaseClass =
-    'w-full min-w-0 max-w-full rounded-xl border bg-[var(--bg-canvas)] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:bg-[var(--bg-surface)]'
+    'w-full min-w-0 max-w-full rounded-xl border bg-zinc-50/70 px-4 py-3 text-base text-zinc-950 placeholder:text-zinc-400 transition-colors focus:bg-white focus:border-orange-500'
 
   return (
-    <div className="min-w-0 overflow-hidden rounded-3xl border border-[var(--border-ink)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)]">
+    <div className="relative min-w-0 overflow-hidden rounded-3xl border border-zinc-200/90 bg-white shadow-[var(--shadow-elevated)]">
+      <BorderBeam
+        size={190}
+        duration={12}
+        borderWidth={1.5}
+        colorFrom="#FE6902"
+        colorTo="#F59E0B"
+      />
+
       <div className="sr-only" role="status" aria-live="polite">
         {submittedBrief ? 'Project brief prepared and ready to send via WhatsApp.' : ''}
       </div>
 
       {submittedBrief ? (
-        <div className="flex flex-col gap-6 p-5 sm:p-8">
-          <div className="flex items-start gap-3 rounded-2xl border border-[var(--wa-solid)]/30 bg-[var(--wa-soft)] p-4 text-[var(--wa-text)]">
-            <Check className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+        <div className="relative flex flex-col gap-6 p-5 sm:p-8">
+          <div className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
+            <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
             <div>
-              <h3 className="font-display text-lg font-bold">
-                {t.form.readyTitle}
-              </h3>
-              <p className="mt-1 text-sm leading-relaxed">
-                {t.form.readyDesc}
-              </p>
+              <h3 className="font-display text-lg font-bold">{t.form.readyTitle}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-emerald-800">{t.form.readyDesc}</p>
             </div>
           </div>
 
-          <pre className="overflow-x-auto rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-canvas)] p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-[var(--text-primary)] sm:text-sm">
+          <pre className="overflow-x-auto rounded-2xl border border-zinc-200 bg-zinc-50 p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-zinc-900 sm:text-sm">
             {submittedBrief}
           </pre>
 
@@ -173,11 +178,11 @@ export function EnquiryForm() {
             <button
               type="button"
               onClick={handleCopy}
-              className="btn-press inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--border-ink-strong)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+              className="btn-press inline-flex min-h-12 items-center gap-2 rounded-full border border-zinc-200 bg-white px-5 py-3 text-sm font-semibold text-zinc-900 shadow-2xs hover:bg-zinc-50"
             >
               {copied ? (
                 <>
-                  <Check className="h-4 w-4 text-[var(--wa-text)]" aria-hidden="true" />
+                  <Check className="h-4 w-4 text-emerald-700" aria-hidden="true" />
                   <span>{t.form.copiedBtn}</span>
                 </>
               ) : (
@@ -191,7 +196,7 @@ export function EnquiryForm() {
             <button
               type="button"
               onClick={() => setSubmittedBrief(null)}
-              className="btn-press inline-flex min-h-12 items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+              className="btn-press inline-flex min-h-12 items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>{t.form.editBtn}</span>
@@ -199,21 +204,23 @@ export function EnquiryForm() {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate className="flex min-w-0 flex-col">
-          <div className="studio-dark surface-dark border-b-2 border-[var(--cord-accent)] px-5 py-5 sm:px-8 sm:py-6">
-            <h3 className="font-display text-2xl font-extrabold tracking-[-0.025em] text-white">
+        <form onSubmit={handleSubmit} noValidate className="relative flex min-w-0 flex-col">
+          <div className="border-b border-zinc-200/80 bg-gradient-to-br from-orange-50/70 via-white to-amber-50/40 px-5 py-5 sm:px-8 sm:py-6">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.08em] text-orange-800 uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-orange-500" aria-hidden="true" />
+              <span>Project Brief</span>
+            </p>
+            <h3 className="mt-1.5 font-display text-2xl font-extrabold tracking-[-0.025em] text-zinc-950">
               {t.form.title}
             </h3>
-            <p className="mt-1.5 text-sm text-[var(--text-on-dark-muted)]">
-              {t.form.subtitle}
-            </p>
+            <p className="mt-1 text-sm text-zinc-600">{t.form.subtitle}</p>
           </div>
 
           <div className="flex min-w-0 flex-col gap-5 p-5 sm:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="enquiry-name" className="text-sm font-semibold text-[var(--text-primary)]">
-                  {t.form.nameLabel} <span className="text-[var(--accent-text)]">*</span>
+                <label htmlFor="enquiry-name" className="text-sm font-semibold text-zinc-900">
+                  {t.form.nameLabel} <span className="text-orange-700">*</span>
                 </label>
                 <input
                   ref={nameRef}
@@ -230,21 +237,18 @@ export function EnquiryForm() {
                     if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }))
                   }}
                   className={`${inputBaseClass} ${
-                    errors.name ? 'border-[var(--error-text)]' : 'border-[var(--border-control)]'
+                    errors.name ? 'border-red-600' : 'border-zinc-200'
                   }`}
                 />
                 {errors.name ? (
-                  <p id="enquiry-name-error" className="text-xs font-medium text-[var(--error-text)]">
+                  <p id="enquiry-name-error" className="text-xs font-medium text-red-700">
                     {errors.name}
                   </p>
                 ) : null}
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="enquiry-business"
-                  className="text-sm font-semibold text-[var(--text-primary)]"
-                >
+                <label htmlFor="enquiry-business" className="text-sm font-semibold text-zinc-900">
                   {t.form.businessLabel}
                 </label>
                 <input
@@ -255,15 +259,15 @@ export function EnquiryForm() {
                   placeholder="Kiran Dental Clinic"
                   value={values.business}
                   onChange={(e) => setValues((prev) => ({ ...prev, business: e.target.value }))}
-                  className={`${inputBaseClass} border-[var(--border-control)]`}
+                  className={`${inputBaseClass} border-zinc-200`}
                 />
               </div>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="enquiry-phone" className="text-sm font-semibold text-[var(--text-primary)]">
-                  {t.form.phoneLabel} <span className="text-[var(--accent-text)]">*</span>
+                <label htmlFor="enquiry-phone" className="text-sm font-semibold text-zinc-900">
+                  {t.form.phoneLabel} <span className="text-orange-700">*</span>
                 </label>
                 <input
                   ref={phoneRef}
@@ -281,18 +285,18 @@ export function EnquiryForm() {
                     if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }))
                   }}
                   className={`${inputBaseClass} ${
-                    errors.phone ? 'border-[var(--error-text)]' : 'border-[var(--border-control)]'
+                    errors.phone ? 'border-red-600' : 'border-zinc-200'
                   }`}
                 />
                 {errors.phone ? (
-                  <p id="enquiry-phone-error" className="text-xs font-medium text-[var(--error-text)]">
+                  <p id="enquiry-phone-error" className="text-xs font-medium text-red-700">
                     {errors.phone}
                   </p>
                 ) : null}
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="enquiry-email" className="text-sm font-semibold text-[var(--text-primary)]">
+                <label htmlFor="enquiry-email" className="text-sm font-semibold text-zinc-900">
                   {t.form.emailLabel}
                 </label>
                 <input
@@ -310,11 +314,11 @@ export function EnquiryForm() {
                     if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }))
                   }}
                   className={`${inputBaseClass} ${
-                    errors.email ? 'border-[var(--error-text)]' : 'border-[var(--border-control)]'
+                    errors.email ? 'border-red-600' : 'border-zinc-200'
                   }`}
                 />
                 {errors.email ? (
-                  <p id="enquiry-email-error" className="text-xs font-medium text-[var(--error-text)]">
+                  <p id="enquiry-email-error" className="text-xs font-medium text-red-700">
                     {errors.email}
                   </p>
                 ) : null}
@@ -322,7 +326,7 @@ export function EnquiryForm() {
             </div>
 
             <div className="flex min-w-0 flex-col gap-1.5">
-              <label htmlFor="enquiry-service" className="text-sm font-semibold text-[var(--text-primary)]">
+              <label htmlFor="enquiry-service" className="text-sm font-semibold text-zinc-900">
                 {t.form.serviceLabel}
               </label>
               <select
@@ -330,7 +334,7 @@ export function EnquiryForm() {
                 name="service"
                 value={values.service}
                 onChange={(e) => setValues((prev) => ({ ...prev, service: e.target.value }))}
-                className={`${inputBaseClass} truncate border-[var(--border-control)]`}
+                className={`${inputBaseClass} truncate border-zinc-200`}
               >
                 {SERVICE_OPTIONS.map((option) => (
                   <option key={option} value={option}>
@@ -341,8 +345,8 @@ export function EnquiryForm() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="enquiry-notes" className="text-sm font-semibold text-[var(--text-primary)]">
-                {t.form.notesLabel} <span className="text-[var(--accent-text)]">*</span>
+              <label htmlFor="enquiry-notes" className="text-sm font-semibold text-zinc-900">
+                {t.form.notesLabel} <span className="text-orange-700">*</span>
               </label>
               <textarea
                 ref={notesRef}
@@ -358,11 +362,11 @@ export function EnquiryForm() {
                   if (errors.notes) setErrors((prev) => ({ ...prev, notes: undefined }))
                 }}
                 className={`${inputBaseClass} min-h-28 resize-y ${
-                  errors.notes ? 'border-[var(--error-text)]' : 'border-[var(--border-control)]'
+                  errors.notes ? 'border-red-600' : 'border-zinc-200'
                 }`}
               />
               {errors.notes ? (
-                <p id="enquiry-notes-error" className="text-xs font-medium text-[var(--error-text)]">
+                <p id="enquiry-notes-error" className="text-xs font-medium text-red-700">
                   {errors.notes}
                 </p>
               ) : null}
@@ -371,15 +375,13 @@ export function EnquiryForm() {
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <button
                 type="submit"
-                className="btn-press inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--stone-900)] px-6 py-3 text-base font-semibold text-white hover:bg-[var(--stone-800)]"
+                className="btn-press inline-flex min-h-12 items-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-zinc-800"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>{t.form.submitBtn}</span>
               </button>
 
-              <span className="text-xs text-[var(--text-muted)]">
-                {t.form.orWhatsapp}
-              </span>
+              <span className="text-xs text-zinc-500">{t.form.orWhatsapp}</span>
             </div>
           </div>
         </form>

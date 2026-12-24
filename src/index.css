@@ -4,10 +4,135 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "./styles/tokens.css";
 
+/* Keep Magic UI components strictly in Light mode even if OS prefers dark */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Bricolage Grotesque Variable", "Inter Variable", system-ui, sans-serif;
   --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Magic UI semantic color tokens calibrated for Light mode */
+  --color-background: #ffffff;
+  --color-foreground: #09090b;
+  --color-border: #e4e4e7;
+  --color-muted: #f4f4f5;
+  --color-muted-foreground: #52525b;
+  --color-primary: #c2410c;
+  --color-primary-foreground: #ffffff;
+}
+
+@theme inline {
+  --animate-shiny-text: shiny-text 8s infinite;
+  --animate-aurora: aurora 8s ease-in-out infinite alternate;
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-orbit: orbit calc(var(--duration) * 1s) linear infinite;
+  --animate-ripple: ripple var(--duration, 2.2s) ease calc(var(--i, 0) * 0.2s) infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  --animate-shine: shine var(--duration) infinite linear;
+
+  @keyframes shiny-text {
+    0%, 90%, 100% {
+      background-position: calc(-100% - var(--shiny-width)) 0;
+    }
+    30%, 60% {
+      background-position: calc(100% + var(--shiny-width)) 0;
+    }
+  }
+
+  @keyframes aurora {
+    0% {
+      background-position: 0% 50%;
+      transform: rotate(-3deg) scale(0.96);
+    }
+    25% {
+      background-position: 50% 100%;
+      transform: rotate(3deg) scale(1.04);
+    }
+    50% {
+      background-position: 100% 50%;
+      transform: rotate(-2deg) scale(0.98);
+    }
+    75% {
+      background-position: 50% 0%;
+      transform: rotate(2deg) scale(1.02);
+    }
+    100% {
+      background-position: 0% 50%;
+      transform: rotate(-3deg) scale(0.96);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+
+  @keyframes orbit {
+    0% {
+      transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg));
+    }
+    100% {
+      transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg));
+    }
+  }
+
+  @keyframes ripple {
+    0%, 100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(0.92);
+    }
+  }
+
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+    15%, 35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%, 85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+
+  @keyframes shine {
+    0% {
+      background-position: 0% 0%;
+    }
+    50% {
+      background-position: 100% 100%;
+    }
+    to {
+      background-position: 0% 0%;
+    }
+  }
 }
 
 @layer base {
@@ -15,6 +140,7 @@
     font-family: var(--font-sans);
     background-color: var(--bg-canvas);
     color: var(--text-primary);
+    color-scheme: light;
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + 1.5rem);
   }
@@ -58,10 +184,6 @@
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
-
-  .surface-dark :focus-visible {
-    outline-color: var(--focus-ring-on-dark);
-  }
 }
 
 .font-display {
@@ -77,30 +199,16 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Carbon studio surface and beveled squircle charm matched to PendulumHero */
-.studio-dark {
-  background-color: var(--bg-dark);
-  background-image: var(--studio-glow);
-  color: var(--text-on-dark);
-}
-
-.charm-badge {
-  border-radius: 28%;
-  background-color: var(--bg-dark);
-  border: 1px solid var(--border-dark);
-  box-shadow: var(--shadow-charm);
-}
-
-/* Tactile press feedback honoring disabled state and reduced motion */
+/* Soft light-theme surface shadow & tactile press */
 .btn-press {
   -webkit-tap-highlight-color: transparent;
   transition-property: background-color, border-color, color, transform, opacity, box-shadow;
-  transition-duration: 150ms;
+  transition-duration: 160ms;
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
 .btn-press:not(:disabled):active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {

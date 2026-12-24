@@ -1,7 +1,11 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import { WhatsAppButton } from './WhatsAppButton'
+import { AnimatedGridPattern } from './ui/animated-grid-pattern'
+import { BorderBeam } from './ui/border-beam'
+import { InteractiveHoverButton } from './ui/interactive-hover-button'
+import { AnimatedShinyText } from './ui/animated-shiny-text'
+import { cn } from '../lib/utils'
 
 interface SplitCtaBannerProps {
   eyebrow?: string
@@ -22,43 +26,65 @@ export function SplitCtaBanner({
   secondaryTo,
   secondaryLabel,
 }: SplitCtaBannerProps) {
-  return (
-    <div className="grid overflow-hidden rounded-3xl border border-[var(--border-ink)] bg-[var(--bg-surface)] shadow-[var(--shadow-elevated)] lg:grid-cols-12">
-      <div className="flex flex-col justify-center gap-3 bg-[var(--bg-canvas)] p-7 sm:p-10 lg:col-span-7">
-        {eyebrow ? (
-          <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.1em] text-[var(--accent-text)] uppercase">
-            <span
-              className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--cord-accent)]"
-              aria-hidden="true"
-            />
-            <span className="h-px w-5 shrink-0 bg-[var(--cord-accent)]/70" aria-hidden="true" />
-            <span>{eyebrow}</span>
-          </p>
-        ) : null}
-        <h2 className="font-display text-3xl leading-[1.12] font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-4xl">
-          {title}
-        </h2>
-        <p className="max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
-          {description}
-        </p>
-      </div>
+  const navigate = useNavigate()
 
-      <div className="studio-dark surface-dark flex flex-col justify-center gap-3 border-t-4 border-[var(--cord-accent)] p-7 sm:p-10 lg:col-span-5 lg:border-t-0 lg:border-l-4">
-        <WhatsAppButton
-          size="lg"
-          variant="dark"
-          className="w-full"
-          message={whatsappMessage}
-        >
-          {whatsappLabel}
-        </WhatsAppButton>
-        <Link
-          to={secondaryTo}
-          className="btn-press inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-[var(--stone-50)] px-6 py-3 text-base font-bold text-[var(--stone-900)] hover:bg-[var(--stone-100)]"
-        >
-          <span>{secondaryLabel}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+  return (
+    <div className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-white shadow-[var(--shadow-elevated)]">
+      <AnimatedGridPattern
+        numSquares={18}
+        maxOpacity={0.07}
+        duration={4}
+        className={cn(
+          'text-orange-500 [mask-image:radial-gradient(600px_circle_at_center,white,transparent)]',
+        )}
+      />
+      <BorderBeam
+        size={200}
+        duration={12}
+        borderWidth={1.75}
+        colorFrom="#FE6902"
+        colorTo="#F59E0B"
+      />
+
+      <div className="relative grid gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-12">
+        <div className="flex flex-col items-start gap-3 lg:col-span-7">
+          {eyebrow ? (
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-orange-500" aria-hidden="true" />
+              <AnimatedShinyText
+                shimmerWidth={90}
+                className="mx-0 font-mono text-[11px] font-semibold tracking-[0.08em] text-orange-800 uppercase via-orange-500"
+              >
+                {eyebrow}
+              </AnimatedShinyText>
+            </div>
+          ) : null}
+
+          <h2 className="font-display text-3xl leading-[1.1] font-extrabold tracking-[-0.03em] text-zinc-950 sm:text-4xl">
+            {title}
+          </h2>
+          <p className="max-w-xl text-base leading-relaxed text-zinc-600">
+            {description}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/85 p-5 backdrop-blur-sm sm:p-6 lg:col-span-5">
+          <WhatsAppButton
+            size="lg"
+            variant="solid"
+            className="w-full"
+            message={whatsappMessage}
+          >
+            {whatsappLabel}
+          </WhatsAppButton>
+          <InteractiveHoverButton
+            type="button"
+            className="min-h-12 w-full justify-center py-3 text-base"
+            onClick={() => navigate(secondaryTo)}
+          >
+            {secondaryLabel}
+          </InteractiveHoverButton>
+        </div>
       </div>
     </div>
   )

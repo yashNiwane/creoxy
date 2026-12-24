@@ -1,76 +1,61 @@
 :root {
-  /* Neutral primitive ramp (warm architectural alabaster to carbon ink) */
+  /* Light Magic UI neutral ramp (pure crisp white to zinc ink) */
   --stone-0: #ffffff;
-  --stone-50: #faf8f5;
-  --stone-100: #f2ece4;
-  --stone-200: #e6dfd5;
-  --stone-300: #cfc6ba;
-  --stone-500: #635b53;
-  --stone-600: #544d47;
-  --stone-800: #1f1a17;
-  --stone-900: #14110f;
+  --stone-50: #fafafa;
+  --stone-100: #f4f4f5;
+  --stone-200: #e4e4e7;
+  --stone-300: #d4d4d8;
+  --stone-500: #71717a;
+  --stone-600: #52525b;
+  --stone-800: #27272a;
+  --stone-900: #09090b;
 
   /* Brand accent ramp (derived directly from the Layered Orange Ribbon C Logo) */
-  --ember-50: #fff4eb;
-  --ember-100: #ffe4cc;
-  --ember-400: #ff8524;
+  --ember-50: #fff7ed;
+  --ember-100: #ffedd5;
+  --ember-200: #fed7aa;
+  --ember-400: #fb923c;
   --ember-500: #fe6902;
-  --ember-600: #c93800;
-  --ember-700: #b53100;
-  --ember-800: #8f2500;
+  --ember-600: #ea580c;
+  --ember-700: #c2410c;
+  --ember-800: #9a3412;
 
-  /* WhatsApp action semantic primitives (distinct hue >15deg from brand orange) */
-  --emerald-50: #e9f7ef;
-  --emerald-600: #127a3e;
-  --emerald-700: #0e6332;
-  --emerald-800: #0d5e2f;
+  /* WhatsApp action semantic primitives */
+  --emerald-50: #f0fdf4;
+  --emerald-600: #16a34a;
+  --emerald-700: #15803d;
+  --emerald-800: #166534;
 
   /* Status primitives */
   --red-700: #b42318;
   --red-50: #fef3f2;
 
   /* Semantic tokens: light surfaces */
-  --bg-canvas: var(--stone-50);
+  --bg-canvas: var(--stone-0);
   --bg-surface: var(--stone-0);
-  --bg-subtle: var(--stone-100);
-  --bg-muted: var(--stone-200);
+  --bg-subtle: var(--stone-50);
+  --bg-muted: var(--stone-100);
   --border-subtle: var(--stone-200);
-  --border-ink: rgba(20, 17, 15, 0.11);
-  --border-ink-strong: rgba(20, 17, 15, 0.24);
-  --border-control: #8a8077;
+  --border-ink: rgba(9, 9, 11, 0.08);
+  --border-ink-strong: rgba(9, 9, 11, 0.16);
+  --border-control: #d4d4d8;
   --border-strong: var(--stone-300);
-
-  /* Semantic tokens: dark contrast bands & footer (matched to PendulumHero carbon ink) */
-  --bg-dark: var(--stone-900);
-  --bg-dark-elevated: var(--stone-800);
-  --border-dark: rgba(255, 255, 255, 0.13);
-  --border-dark-strong: rgba(255, 255, 255, 0.24);
-  --studio-glow: radial-gradient(
-    120% 80% at 50% 0%,
-    rgba(255, 255, 255, 0.08),
-    rgba(255, 255, 255, 0) 58%,
-    rgba(0, 0, 0, 0.25) 100%
-  );
 
   /* Semantic tokens: text */
   --text-primary: var(--stone-900);
   --text-secondary: var(--stone-600);
   --text-muted: var(--stone-500);
-  --text-on-dark: var(--stone-50);
-  --text-on-dark-muted: #c4bab0;
 
-  /* Semantic tokens: brand & actions */
-  --accent-solid: var(--ember-600);
-  --accent-solid-hover: var(--ember-700);
+  /* Semantic tokens: brand & actions (AA contrast on light surfaces) */
+  --accent-solid: var(--ember-700);
+  --accent-solid-hover: var(--ember-800);
   --accent-text: var(--ember-700);
-  --accent-text-on-dark: var(--ember-500);
   --cord-accent: var(--ember-500);
   --accent-soft: var(--ember-50);
-  --accent-border: #f3c4a0;
-  --accent-glow: var(--ember-500);
+  --accent-border: var(--ember-200);
 
-  --wa-solid: var(--emerald-600);
-  --wa-solid-hover: var(--emerald-700);
+  --wa-solid: var(--emerald-700);
+  --wa-solid-hover: var(--emerald-800);
   --wa-soft: var(--emerald-50);
   --wa-text: var(--emerald-800);
 
@@ -79,18 +64,13 @@
 
   /* Focus ring & elevation */
   --focus-ring: var(--ember-600);
-  --focus-ring-on-dark: var(--ember-400);
   --shadow-card:
-    0 1px 2px rgba(20, 17, 15, 0.05),
-    0 10px 26px -8px rgba(20, 17, 15, 0.07);
+    0 1px 2px rgba(9, 9, 11, 0.04),
+    0 10px 30px -12px rgba(9, 9, 11, 0.08);
   --shadow-elevated:
-    0 2px 6px rgba(20, 17, 15, 0.08),
-    0 22px 48px -14px rgba(20, 17, 15, 0.16);
-  --shadow-dock: 0 12px 28px -8px rgba(20, 17, 15, 0.45);
-  --shadow-charm:
-    inset 0 1px 2px rgba(255, 255, 255, 0.22),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
-    0 12px 24px -8px rgba(20, 17, 15, 0.42);
+    0 2px 6px rgba(9, 9, 11, 0.05),
+    0 24px 56px -18px rgba(9, 9, 11, 0.14);
+  --shadow-dock: 0 10px 30px -10px rgba(9, 9, 11, 0.16);
 
   /* Radii & layout */
   --radius-sm: 0.5rem;

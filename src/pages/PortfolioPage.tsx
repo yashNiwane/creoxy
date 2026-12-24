@@ -12,8 +12,9 @@ export function PortfolioPage() {
   return (
     <>
       <PageMeta
-        title="Portfolio & Build Blueprints | Creoxy"
-        description="Explore interactive web, mobile, and AI automation prototypes built by Creoxy. Switch between desktop and mobile views to inspect real layout structure."
+        title="Portfolio & Shipped Products | Creoxy"
+        description="Explore shipped Voice AI, web, and mobile products built by Creoxy, including Agent V and One More Deal."
+        canonicalPath="/portfolio"
       />
 
       <PageHero
@@ -21,8 +22,8 @@ export function PortfolioPage() {
         title={t.portfolioPage.title}
         description={t.portfolioPage.desc}
       >
-        <div className="flex max-w-2xl items-start gap-3 rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] px-4 py-3.5 text-sm text-[var(--text-on-dark-muted)]">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--cord-accent)]" aria-hidden="true" />
+        <div className="flex max-w-2xl items-start gap-3 rounded-2xl border border-orange-200/80 bg-orange-50/70 px-4 py-3.5 text-sm text-zinc-700">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" aria-hidden="true" />
           <p>{t.portfolioPage.infoNote}</p>
         </div>
       </PageHero>

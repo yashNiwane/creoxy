@@ -9,19 +9,14 @@ interface BrandLogoProps {
 
 const SIZE_CLASSES = {
   sm: 'h-7 w-7',
-  md: 'h-9 w-9',
-  lg: 'h-12 w-12',
+  md: 'h-8 w-8',
+  lg: 'h-11 w-11',
 } as const
 
 export function BrandLogo({
-  tone = 'light',
   size = 'md',
   showWordmark = true,
 }: BrandLogoProps) {
-  const textColor = tone === 'dark' ? 'text-[var(--text-on-dark)]' : 'text-[var(--text-primary)]'
-  const subColor =
-    tone === 'dark' ? 'text-[var(--text-on-dark-muted)]' : 'text-[var(--text-muted)]'
-
   return (
     <span className="inline-flex items-center gap-2.5">
       <picture className="shrink-0">
@@ -29,20 +24,18 @@ export function BrandLogo({
         <img
           src={markPng}
           alt={showWordmark ? '' : 'Creoxy'}
-          width={48}
-          height={48}
+          width={44}
+          height={44}
           className={`${SIZE_CLASSES[size]} object-contain select-none`}
           decoding="async"
         />
       </picture>
       {showWordmark ? (
         <span className="flex flex-col leading-none">
-          <span
-            className={`font-display text-lg font-bold tracking-[-0.025em] ${textColor}`}
-          >
+          <span className="font-display text-lg font-extrabold tracking-[-0.03em] text-zinc-950">
             Creoxy
           </span>
-          <span className={`font-mono text-[10px] tracking-[0.08em] uppercase ${subColor}`}>
+          <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-zinc-500 uppercase">
             Digital Studio
           </span>
         </span>

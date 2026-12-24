@@ -9,17 +9,18 @@ interface LanguageContextValue {
 
 const STORAGE_KEY = 'creoxy-lang'
 
-function getInitialLanguage(): Language {
-  if (typeof window === 'undefined') return 'en'
-  const saved = window.localStorage.getItem(STORAGE_KEY)
-  if (saved === 'en' || saved === 'hi' || saved === 'mr') return saved
-  return 'en'
-}
-
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Language>(getInitialLanguage)
+  // Start with 'en' so client hydration matches pre-rendered static HTML cleanly.
+  const [lang, setLangState] = useState<Language>('en')
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    if (saved === 'hi' || saved === 'mr') {
+      setLangState(saved)
+    }
+  }, [])
 
   const setLang = (next: Language) => {
     setLangState(next)

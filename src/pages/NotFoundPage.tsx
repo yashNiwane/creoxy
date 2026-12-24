@@ -18,14 +18,14 @@ export function NotFoundPage() {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             to="/"
-            className="btn-press inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-[var(--stone-50)] px-5 py-2.5 text-sm font-bold text-[var(--stone-900)] hover:bg-[var(--stone-100)]"
+            className="btn-press inline-flex min-h-11 items-center gap-2 rounded-full border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-900 shadow-2xs hover:bg-zinc-50"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
           <Link
             to="/launch-package"
-            className="btn-press inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-solid-hover)]"
+            className="btn-press inline-flex min-h-11 items-center gap-2 rounded-full bg-orange-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-800"
           >
             <span>Launch Package (₹1,999)</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

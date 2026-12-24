@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, Phone, ArrowUpRight, X } from 'lucide-react'
+import { Mail, Menu, Phone, ArrowUpRight, X } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
 import { WhatsAppButton } from './WhatsAppButton'
 import { TechIcon } from './TechIcon'
+import { ScrollProgress } from './ui/scroll-progress'
+import { DotPattern } from './ui/dot-pattern'
+import { ShineBorder } from './ui/shine-border'
 import { BRAND, buildWhatsAppUrl } from '../data/creoxy'
 import { useLanguage } from '../i18n/LanguageContext'
 import { LANGUAGE_OPTIONS } from '../i18n/translations'
@@ -15,7 +18,7 @@ interface LayoutProps {
 export function Layout({ children }: LayoutProps) {
   const { lang, setLang, t } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [overHero, setOverHero] = useState(true)
+  const [scrolled, setScrolled] = useState(false)
 
   const navItems = [
     { label: t.nav.home, to: '/' },
@@ -26,7 +29,6 @@ export function Layout({ children }: LayoutProps) {
     { label: t.nav.contact, to: '/contact' },
   ]
   const { pathname } = useLocation()
-  const isHome = pathname === '/'
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const headerRef = useRef<HTMLElement>(null)
@@ -35,24 +37,17 @@ export function Layout({ children }: LayoutProps) {
 
   useEffect(() => {
     const checkScroll = () => {
-      const heroThreshold = isHome ? Math.max(320, window.innerHeight - 100) : 180
-      setOverHero(window.scrollY < heroThreshold)
+      setScrolled(window.scrollY > 12)
     }
     checkScroll()
     window.addEventListener('scroll', checkScroll, { passive: true })
-    window.addEventListener('resize', checkScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', checkScroll)
-      window.removeEventListener('resize', checkScroll)
-    }
-  }, [isHome])
+    return () => window.removeEventListener('scroll', checkScroll)
+  }, [])
 
-  // Close drawer on route navigation
   useEffect(() => {
     setMenuOpen(false)
   }, [pathname])
 
-  // Manage inert background, Escape key, and focus transfer for mobile drawer
   useEffect(() => {
     const headerEl = headerRef.current as (HTMLElement & { inert: boolean }) | null
     const mainEl = mainRef.current as (HTMLElement & { inert: boolean }) | null
@@ -95,34 +90,36 @@ export function Layout({ children }: LayoutProps) {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="flex min-h-dvh flex-col bg-white text-zinc-950">
+      <ScrollProgress className="h-[2.5px] bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500" />
+
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--stone-900)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-zinc-950 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
 
       <header
         ref={headerRef}
-        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${
-          overHero
-            ? 'border-b border-transparent bg-transparent'
-            : 'border-b border-[var(--border-ink)] bg-[var(--bg-canvas)]/90 backdrop-blur-md'
+        className={`fixed inset-x-0 top-0 z-40 transition-all duration-200 ${
+          scrolled
+            ? 'border-b border-zinc-200/80 bg-white/85 shadow-[0_1px_12px_-4px_rgba(9,9,11,0.08)] backdrop-blur-xl'
+            : 'border-b border-zinc-200/40 bg-white/70 backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex h-[var(--header-height)] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="surface-dark rounded-2xl border border-white/15 bg-[var(--bg-dark)]/92 px-3 py-1.5 text-[var(--text-on-dark)] shadow-[var(--shadow-dock)] backdrop-blur-md transition-colors hover:bg-[var(--bg-dark)]"
+            className="rounded-xl px-1 py-1 transition-opacity hover:opacity-85"
             aria-label="Creoxy Home"
           >
-            <BrandLogo tone="dark" size="md" />
+            <BrandLogo size="md" />
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className="surface-dark hidden items-center gap-1 rounded-full border border-white/15 bg-[var(--bg-dark)]/92 p-1 shadow-[var(--shadow-dock)] backdrop-blur-md lg:flex"
+            className="hidden items-center gap-0.5 rounded-full border border-zinc-200/80 bg-zinc-50/90 p-1 shadow-2xs backdrop-blur-md lg:flex"
           >
             {navItems.map((item) => (
               <NavLink
@@ -130,10 +127,10 @@ export function Layout({ children }: LayoutProps) {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                  `rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-150 ${
                     isActive
-                      ? 'bg-[var(--stone-50)] font-semibold text-[var(--stone-900)]'
-                      : 'text-[#e8e8e8] hover:bg-white/10 hover:text-white'
+                      ? 'bg-white font-semibold text-zinc-950 shadow-[0_1px_3px_rgba(9,9,11,0.08),0_0_0_1px_rgba(9,9,11,0.06)]'
+                      : 'text-zinc-600 hover:bg-white/70 hover:text-zinc-950'
                   }`
                 }
               >
@@ -142,11 +139,11 @@ export function Layout({ children }: LayoutProps) {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <div
               role="group"
               aria-label="Language"
-              className="surface-dark inline-flex items-center rounded-full border border-white/15 bg-[var(--bg-dark)]/92 p-1 shadow-[var(--shadow-dock)] backdrop-blur-md"
+              className="inline-flex items-center rounded-full border border-zinc-200/80 bg-zinc-50 p-0.5"
             >
               {LANGUAGE_OPTIONS.map((opt) => (
                 <button
@@ -154,10 +151,10 @@ export function Layout({ children }: LayoutProps) {
                   type="button"
                   aria-pressed={lang === opt.code}
                   onClick={() => setLang(opt.code)}
-                  className={`min-h-8 rounded-full px-2.5 font-mono text-xs font-semibold transition-colors ${
+                  className={`min-h-8 rounded-full px-2.5 font-mono text-[11px] font-semibold transition-all ${
                     lang === opt.code
-                      ? 'bg-[var(--stone-50)] text-[var(--stone-900)]'
-                      : 'text-[#e8e8e8] hover:text-white'
+                      ? 'bg-white text-zinc-950 shadow-2xs'
+                      : 'text-zinc-500 hover:text-zinc-950'
                   }`}
                 >
                   {opt.nativeLabel}
@@ -167,21 +164,16 @@ export function Layout({ children }: LayoutProps) {
 
             <WhatsAppButton
               size="sm"
-              variant="dark"
-              className="rounded-full shadow-[var(--shadow-dock)]"
+              variant="outline"
               message={BRAND.defaultWhatsappMessage}
             >
               {t.nav.whatsapp}
             </WhatsAppButton>
+
             <Link
               to="/launch-package"
-              className={`btn-press inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white shadow-[var(--shadow-dock)] transition-colors ${
-                overHero
-                  ? 'surface-dark border border-white/15 bg-[var(--bg-dark)]/95 hover:bg-[var(--bg-dark-elevated)]'
-                  : 'bg-[var(--accent-solid)] hover:bg-[var(--accent-solid-hover)]'
-              }`}
+              className="btn-press inline-flex min-h-10 items-center gap-1.5 rounded-full bg-orange-700 px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.22),0_6px_16px_-6px_rgba(234,88,12,0.45)] hover:bg-orange-800"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--cord-accent)]" aria-hidden="true" />
               <span className="tabular-nums">{t.nav.launchCta}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -190,7 +182,7 @@ export function Layout({ children }: LayoutProps) {
           <button
             ref={menuButtonRef}
             type="button"
-            className="surface-dark btn-press inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-[var(--bg-dark)]/92 text-white shadow-[var(--shadow-dock)] backdrop-blur-md lg:hidden"
+            className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-2xs hover:bg-zinc-50 lg:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -214,26 +206,26 @@ export function Layout({ children }: LayoutProps) {
           className="fixed inset-0 z-50 flex justify-end lg:hidden"
         >
           <div
-            className="fixed inset-0 bg-[var(--stone-900)]/65 backdrop-blur-xs"
+            className="fixed inset-0 bg-zinc-950/25 backdrop-blur-xs"
             aria-hidden="true"
             onClick={closeDrawer}
           />
-          <div className="studio-dark surface-dark relative z-10 flex h-dvh w-full max-w-xs flex-col justify-between overflow-y-auto overscroll-contain border-l border-[var(--border-dark)] bg-[var(--bg-dark)] p-6 text-[var(--text-on-dark)] shadow-2xl">
+          <div className="relative z-10 flex h-dvh w-full max-w-xs flex-col justify-between overflow-y-auto overscroll-contain border-l border-zinc-200 bg-white p-6 text-zinc-950 shadow-2xl">
             <div className="flex flex-col gap-6">
-              <div className="flex items-center justify-between border-b border-[var(--border-dark)] pb-4">
-                <BrandLogo tone="dark" size="sm" />
+              <div className="flex items-center justify-between border-b border-zinc-200/80 pb-4">
+                <BrandLogo size="sm" />
                 <button
                   ref={closeButtonRef}
                   type="button"
                   onClick={closeDrawer}
                   aria-label="Close navigation menu"
-                  className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] text-white hover:border-[var(--border-dark-strong)]"
+                  className="btn-press inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-800 hover:bg-zinc-100"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
                 {navItems.map((item) => (
                   <NavLink
                     key={item.to}
@@ -241,10 +233,10 @@ export function Layout({ children }: LayoutProps) {
                     end={item.to === '/'}
                     onClick={() => setMenuOpen(false)}
                     className={({ isActive }) =>
-                      `flex min-h-11 items-center justify-between rounded-full px-4 py-2.5 text-base font-medium transition-colors duration-150 ${
+                      `flex min-h-11 items-center justify-between rounded-xl px-4 py-2.5 text-base font-medium transition-colors duration-150 ${
                         isActive
-                          ? 'bg-[var(--stone-50)] font-semibold text-[var(--stone-900)]'
-                          : 'text-[var(--text-on-dark)] hover:bg-white/10'
+                          ? 'bg-orange-50 font-semibold text-orange-800 ring-1 ring-orange-200/80'
+                          : 'text-zinc-700 hover:bg-zinc-50 hover:text-zinc-950'
                       }`
                     }
                   >
@@ -253,17 +245,17 @@ export function Layout({ children }: LayoutProps) {
                 ))}
               </nav>
 
-              <div className="flex items-center justify-between gap-1.5 rounded-full border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] p-1.5">
+              <div className="flex items-center justify-between gap-1 rounded-full border border-zinc-200 bg-zinc-50 p-1">
                 {LANGUAGE_OPTIONS.map((opt) => (
                   <button
                     key={opt.code}
                     type="button"
                     aria-pressed={lang === opt.code}
                     onClick={() => setLang(opt.code)}
-                    className={`min-h-9 flex-1 rounded-full px-2 text-xs font-semibold transition-colors ${
+                    className={`min-h-9 flex-1 rounded-full px-2 text-xs font-semibold transition-all ${
                       lang === opt.code
-                        ? 'bg-[var(--stone-50)] text-[var(--stone-900)]'
-                        : 'text-[var(--text-on-dark-muted)] hover:text-white'
+                        ? 'bg-white text-zinc-950 shadow-2xs'
+                        : 'text-zinc-500 hover:text-zinc-950'
                     }`}
                   >
                     {opt.label}
@@ -272,18 +264,18 @@ export function Layout({ children }: LayoutProps) {
               </div>
             </div>
 
-            <div className="flex flex-col gap-3 border-t border-[var(--border-dark)] pt-5">
+            <div className="flex flex-col gap-3 border-t border-zinc-200/80 pt-5">
               <Link
                 to="/launch-package"
                 onClick={() => setMenuOpen(false)}
-                className="btn-press inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--accent-solid)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-solid-hover)]"
+                className="btn-press inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-orange-700 px-4 py-3 text-sm font-semibold text-white hover:bg-orange-800"
               >
                 <span className="tabular-nums">Launch Website at ₹1,999</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <WhatsAppButton
                 size="md"
-                variant="dark"
+                variant="solid"
                 className="w-full"
                 message={BRAND.defaultWhatsappMessage}
               >
@@ -291,9 +283,9 @@ export function Layout({ children }: LayoutProps) {
               </WhatsAppButton>
               <a
                 href={BRAND.phoneHref}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--text-on-dark)] hover:border-[var(--border-dark-strong)]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-sm font-medium text-zinc-900 hover:bg-zinc-100"
               >
-                <Phone className="h-4 w-4 text-[var(--accent-text-on-dark)]" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-orange-700" aria-hidden="true" />
                 <span className="tabular-nums">{BRAND.phoneDisplay}</span>
               </a>
             </div>
@@ -307,74 +299,134 @@ export function Layout({ children }: LayoutProps) {
 
       <footer
         ref={footerRef}
-        className="studio-dark surface-dark border-t-2 border-[var(--cord-accent)] bg-[var(--bg-dark)] text-[var(--text-on-dark)]"
+        className="relative overflow-hidden border-t border-zinc-200/80 bg-zinc-50/90 text-zinc-900"
       >
-        <div className="mx-auto max-w-7xl px-4 pt-14 pb-20 sm:px-6 sm:py-16 lg:px-8">
+        <DotPattern
+          width={24}
+          height={24}
+          cr={0.9}
+          className="text-zinc-300/60 [mask-image:radial-gradient(ellipse_80%_75%_at_50%_0%,black_20%,transparent_100%)]"
+        />
+
+        <div className="relative mx-auto max-w-7xl px-4 pt-14 pb-24 sm:px-6 sm:py-16 lg:px-8">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-            <div className="flex flex-col gap-5 lg:col-span-5">
+            <div className="flex flex-col gap-5 lg:col-span-4">
               <Link to="/" className="w-fit rounded-xl">
-                <BrandLogo tone="dark" size="md" />
+                <BrandLogo size="md" />
               </Link>
-              <p className="max-w-md text-sm leading-relaxed text-[var(--text-on-dark-muted)]">
+              <p className="max-w-md text-sm leading-relaxed text-zinc-600">
                 {t.footer.desc}
               </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <WhatsAppButton
                   size="sm"
-                  variant="dark"
+                  variant="solid"
                   message={BRAND.defaultWhatsappMessage}
                 >
                   WhatsApp Enquiry
                 </WhatsAppButton>
                 <a
                   href={BRAND.phoneHref}
-                  className="btn-press inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] px-4 py-2 text-sm font-medium text-[var(--text-on-dark)] hover:border-[var(--border-dark-strong)]"
+                  className="btn-press inline-flex min-h-10 items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-900 shadow-2xs hover:border-zinc-300 hover:bg-zinc-50"
                 >
-                  <Phone className="h-4 w-4 text-[var(--accent-text-on-dark)]" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-orange-700" aria-hidden="true" />
                   <span className="tabular-nums">{BRAND.phoneDisplay}</span>
+                </a>
+                <a
+                  href={BRAND.emailHref}
+                  className="btn-press inline-flex min-h-10 items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-900 shadow-2xs hover:border-zinc-300 hover:bg-zinc-50"
+                >
+                  <Mail className="h-4 w-4 text-orange-700" aria-hidden="true" />
+                  <span>{BRAND.email}</span>
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-3">
-              <h3 className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.1em] text-[var(--accent-text-on-dark)] uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--cord-accent)]" aria-hidden="true" />
-                <span>{t.footer.navigation}</span>
+            <div className="lg:col-span-2">
+              <h3 className="font-mono text-xs font-semibold tracking-[0.08em] text-zinc-950 uppercase">
+                {t.footer.navigation}
               </h3>
-              <ul className="mt-4 flex flex-col gap-2.5 text-sm">
-                {navItems.map((item) => (
-                  <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      className="inline-flex min-h-8 items-center text-[var(--text-on-dark-muted)] transition-colors hover:text-white"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
+              <ul className="mt-4 flex flex-col gap-2 text-sm">
+                <li>
+                  <Link to="/" className="inline-flex min-h-8 items-center text-zinc-600 transition-colors hover:text-orange-700">
+                    {t.nav.home}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/services" className="inline-flex min-h-8 items-center text-zinc-600 transition-colors hover:text-orange-700">
+                    {t.nav.services}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/launch-package" className="inline-flex min-h-8 items-center text-zinc-600 transition-colors hover:text-orange-700">
+                    {t.nav.launchPackage}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/portfolio" className="inline-flex min-h-8 items-center text-zinc-600 transition-colors hover:text-orange-700">
+                    {t.nav.portfolio}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/tap2xerox" className="inline-flex min-h-8 items-center text-zinc-600 transition-colors hover:text-orange-700">
+                    {t.footer.tap2xerox}
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="lg:col-span-2">
+              <h3 className="font-mono text-xs font-semibold tracking-[0.08em] text-zinc-950 uppercase">
+                {t.footer.companyLegal}
+              </h3>
+              <ul className="mt-4 flex flex-col gap-2 text-sm">
+                <li>
+                  <Link to="/about" className="inline-flex min-h-8 items-center text-zinc-600 transition-colors hover:text-orange-700">
+                    {t.nav.about}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/contact" className="inline-flex min-h-8 items-center text-zinc-600 transition-colors hover:text-orange-700">
+                    {t.nav.contact}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/privacy" className="inline-flex min-h-8 items-center text-zinc-600 transition-colors hover:text-orange-700">
+                    {t.footer.privacyPolicy}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/terms" className="inline-flex min-h-8 items-center text-zinc-600 transition-colors hover:text-orange-700">
+                    {t.footer.termsOfService}
+                  </Link>
+                </li>
               </ul>
             </div>
 
             <div className="lg:col-span-4">
-              <h3 className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.1em] text-[var(--accent-text-on-dark)] uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--cord-accent)]" aria-hidden="true" />
-                <span>{t.footer.launchOffer}</span>
-              </h3>
-              <div className="mt-4 rounded-3xl border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] p-6">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-display text-base font-bold text-white">
+              <div className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-white p-6 shadow-[var(--shadow-card)]">
+                <ShineBorder
+                  shineColor={['#FE6902', '#F59E0B', '#FB7185']}
+                  borderWidth={1.25}
+                  duration={12}
+                />
+                <p className="font-mono text-[11px] font-semibold tracking-[0.08em] text-orange-700 uppercase">
+                  {t.footer.launchOffer}
+                </p>
+                <div className="mt-2 flex items-baseline justify-between gap-2">
+                  <span className="font-display text-lg font-extrabold text-zinc-950">
                     {t.footer.launchName}
                   </span>
-                  <span className="font-mono-num text-xl font-bold text-[var(--accent-text-on-dark)]">
+                  <span className="font-mono-num text-xl font-bold text-orange-700">
                     ₹1,999
                   </span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--text-on-dark-muted)]">
+                <p className="mt-2 text-xs leading-relaxed text-zinc-600">
                   {t.footer.launchNote}
                 </p>
                 <Link
                   to="/launch-package"
-                  className="btn-press mt-5 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[var(--stone-50)] px-4 py-2 text-xs font-bold text-[var(--stone-900)] hover:bg-[var(--stone-100)]"
+                  className="btn-press mt-5 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
                 >
                   <span>{t.footer.inspectPackage}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -383,24 +435,33 @@ export function Layout({ children }: LayoutProps) {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col gap-3 border-t border-[var(--border-dark)] pt-8 text-xs text-[var(--text-on-dark-muted)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-12 flex flex-col gap-3 border-t border-zinc-200/80 pt-8 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:pr-36">
             <p>© {new Date().getFullYear()} Creoxy. {t.footer.rights}</p>
-            <p className="tabular-nums">
-              {t.footer.directLine} {BRAND.phoneDisplay}
-            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Link to="/privacy" className="hover:text-zinc-950 hover:underline">
+                {t.footer.privacyPolicy}
+              </Link>
+              <Link to="/terms" className="hover:text-zinc-950 hover:underline">
+                {t.footer.termsOfService}
+              </Link>
+              <a href={BRAND.emailHref} className="hover:text-zinc-950 hover:underline">
+                {BRAND.email}
+              </a>
+              <span className="tabular-nums">
+                {t.footer.directLine} {BRAND.phoneDisplay}
+              </span>
+            </div>
           </div>
         </div>
       </footer>
 
-      {/* Persistent floating WhatsApp shortcut (hidden on mobile over Home hero where hero already displays WhatsApp) */}
+      {/* Persistent floating WhatsApp shortcut */}
       <a
         href={buildWhatsAppUrl(BRAND.defaultWhatsappMessage)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Creoxy on WhatsApp"
-        className={`btn-press fixed right-4 bottom-4 z-30 min-h-12 items-center gap-2 rounded-full border border-white/15 bg-[var(--wa-solid)] px-4 py-3 text-sm font-semibold text-white shadow-[var(--shadow-dock)] hover:bg-[var(--wa-solid-hover)] sm:right-6 sm:bottom-6 ${
-          isHome && overHero ? 'hidden sm:inline-flex' : 'inline-flex'
-        }`}
+        className="btn-press fixed right-4 bottom-4 z-30 inline-flex min-h-12 items-center gap-2 rounded-full border border-emerald-800/15 bg-emerald-700 px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-6px_rgba(21,128,61,0.45)] hover:bg-emerald-800 sm:right-6 sm:bottom-6"
       >
         <TechIcon name="whatsapp" className="h-5 w-5 shrink-0" />
         <span className="hidden sm:inline">{t.nav.whatsappUs}</span>

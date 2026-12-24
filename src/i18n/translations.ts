@@ -128,6 +128,10 @@ export interface TranslationBundle {
   footer: {
     desc: string
     navigation: string
+    companyLegal: string
+    tap2xerox: string
+    privacyPolicy: string
+    termsOfService: string
     launchOffer: string
     launchName: string
     launchNote: string
@@ -259,8 +263,12 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       editBtn: 'Edit',
     },
     footer: {
-      desc: 'Websites, web apps, mobile apps & AI automation. Direct engineering.',
+      desc: 'Websites, web apps, mobile apps, AI automation, and free web utilities like Tap2Xerox. Direct engineering.',
       navigation: 'Links',
+      companyLegal: 'Company & Legal',
+      tap2xerox: 'Tap2Xerox Guide',
+      privacyPolicy: 'Privacy Policy',
+      termsOfService: 'Terms of Service',
       launchOffer: 'Launch Offer',
       launchName: 'Business Launch Package',
       launchNote: 'Site, 1-year domain, hosting, SSL, Maps & WhatsApp.',
@@ -389,8 +397,12 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       editBtn: 'बदलें',
     },
     footer: {
-      desc: 'वेबसाइट, वेब ऐप, मोबाइल ऐप और AI ऑटोमेशन। सीधी इंजीनियरिंग।',
+      desc: 'वेबसाइट, वेब ऐप, मोबाइल ऐप, AI ऑटोमेशन और Tap2Xerox जैसी उपयोगी वेब सेवाएं। सीधी इंजीनियरिंग।',
       navigation: 'लिंक्स',
+      companyLegal: 'कंपनी और नीतियां',
+      tap2xerox: 'Tap2Xerox गाइड',
+      privacyPolicy: 'गोपनीयता नीति',
+      termsOfService: 'सेवा की शर्तें',
       launchOffer: 'लॉन्च ऑफर',
       launchName: 'बिज़नेस लॉन्च पैकेज',
       launchNote: 'साइट, 1 साल डोमेन, होस्टिंग, SSL, Maps और WhatsApp।',
@@ -519,8 +531,12 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       editBtn: 'बदला',
     },
     footer: {
-      desc: 'वेबसाइट, वेब अ‍ॅप्स, मोबाइल अ‍ॅप्स आणि AI ऑटोमेशन. थेट इंजिनिअरिंग.',
+      desc: 'वेबसाइट, वेब अ‍ॅप्स, मोबाइल अ‍ॅप्स, AI ऑटोमेशन आणि Tap2Xerox सारख्या वेब सेवा. थेट इंजिनिअरिंग.',
       navigation: 'लिंक्स',
+      companyLegal: 'कंपनी आणि धोरणे',
+      tap2xerox: 'Tap2Xerox मार्गदर्शिका',
+      privacyPolicy: 'गोपनीयता धोरण',
+      termsOfService: 'वापराच्या अटी',
       launchOffer: 'लॉन्च ऑफर',
       launchName: 'बिझनेस लॉन्च पॅकेज',
       launchNote: 'साइट, 1 वर्ष डोमेन, होस्टिंग, SSL, Maps आणि WhatsApp.',
